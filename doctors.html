@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cusp Dental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <div class="topbar glass-nav">
+    <div class="logo">
+      <a href="index.html" style="text-decoration:none; display:flex; align-items:center;">
+        <img src="assets/stackly_logo.webp" alt="Stackly Logo" style="height: 120px; width: auto; object-fit: contain;">
+      </a>
+</div>
+    <div class="nav-links">
+      <a class="navlink" href="index.html#home">Home</a>
+      <a class="navlink" href="about.html">About</a>
+      <a class="navlink" href="services.html">Services</a>
+      <a class="navlink" href="pricing.html">Pricing</a>
+            <a class="navlink" href="contact.html">Contact</a>
+      <div class="mobile-auth">
+        <button class="btn btn-ghost" onclick="window.location.href='login.html'">Sign In</button>
+        <button class="btn btn-primary" onclick="window.location.href='signup.html'">Create Account</button>
+      </div>
+    </div>
+    <div class="auth-btns" style="display:flex; gap:12px;">
+      <button class="btn btn-ghost" onclick="window.location.href='login.html'">Log In</button>
+      <button class="btn btn-primary" onclick="window.location.href='signup.html'">Create Account</button>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+  </div>
+  <div class="mobile-overlay" onclick="toggleMobileMenu()"></div>
+<section class="section section-sm reveal">
+    <div class="section-head center">
+        <span class="kicker">Meet the Team</span>
+        <h2>World-class specialists, locally.</h2>
+        <p style="margin-top:16px; color:var(--ink-soft); max-width:60ch; margin-left:auto; margin-right:auto;">Our doctors are specialists in their fields, committed to continuing education and the highest standards of clinical care.</p>
+    </div>
+    <div class="doctor-grid">
+      <div class="doctor-card reveal card-hover-fx">
+        <div class="doctor-avatar">
+          <img src="assets/gallery_main.webp" alt="Dr. Meera Nair">
+        </div>
+        <h3>Dr. Meera Nair, MDS</h3>
+        <div class="spec">General &amp; Preventive</div>
+        <p>15 years treating families across Bengaluru. Leads our checkup and cleaning practice. Certified in laser dentistry.</p>
+        </div>
+      <div class="doctor-card reveal reveal-delay-1 card-hover-fx">
+        <div class="doctor-avatar">
+          <img src="assets/gallery_side_1.webp" alt="Dr. Arjun Verma">
+        </div>
+        <h3>Dr. Arjun Verma, MDS</h3>
+        <div class="spec">Cosmetic Dentistry</div>
+        <p>Specialist in whitening, porcelain veneers and smile design. Trained in Mumbai and Berlin. Aesthetic fellow.</p>
+      </div>
+      <div class="doctor-card reveal reveal-delay-2 card-hover-fx">
+        <div class="doctor-avatar">
+          <img src="assets/gallery_side_2.webp" alt="Dr. Sana Khan">
+        </div>
+        <h3>Dr. Sana Khan, MDS</h3>
+        <div class="spec">Oral Surgery & Implants</div>
+        <p>Expert in dental implants and complex extractions. 3D-guided surgical planning specialist with 10+ years experience.</p>
+      </div>
+      <div class="doctor-card reveal reveal-delay-3 card-hover-fx">
+        <div class="doctor-avatar">
+          <img src="assets/happy_patient.webp" alt="Dr. Rohit Pillai">
+        </div>
+        <h3>Dr. Rohit Pillai, MDS</h3>
+        <div class="spec">Pediatric Dentistry</div>
+        <p>Makes dental visits simple for kids. Specializes in child psychology, gentle preventive therapies and cavity treatment.</p>
+      </div>
+    </div>
+</section>
+
+<!-- Support Staff Section -->
+<section class="section alt reveal">
+  <div class="section-head center">
+    <span class="kicker">Support Staff</span>
+    <h2>The smiling faces behind your care.</h2>
+    <p style="margin-top:16px; color:var(--ink-soft); max-width:60ch; margin-left:auto; margin-right:auto;">Our registered dental hygienists and clinic administrators ensure a smooth, sterilized, and seamless experience during every single visit.</p>
+  </div>
+  <div class="doctor-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="doctor-card reveal card-hover-fx">
+      <div class="doctor-avatar" style="width: 54px; height: 54px;">
+        <img src="assets/dental_tech.webp" alt="Priya Sharma">
+      </div>
+      <h3>Priya Sharma</h3>
+      <div class="spec" style="font-size:0.75rem; color: var(--sea);">Lead Hygienist</div>
+      <p>Expert in gentle calculus removal and deep scaling. 8 years clinic experience.</p>
+    </div>
+    <div class="doctor-card reveal reveal-delay-1 card-hover-fx">
+      <div class="doctor-avatar" style="width: 54px; height: 54px;">
+        <img src="assets/gallery_main.webp" alt="Vikram Malhotra">
+      </div>
+      <h3>Vikram Malhotra</h3>
+      <div class="spec" style="font-size:0.75rem; color: var(--sea);">Patient Coordinator</div>
+      <p>Handles treatment booking, scheduling, and billing coordination in writing.</p>
+    </div>
+    <div class="doctor-card reveal reveal-delay-2 card-hover-fx">
+      <div class="doctor-avatar" style="width: 54px; height: 54px;">
+        <img src="assets/gallery_side_1.webp" alt="Sneha Kapoor">
+      </div>
+      <h3>Sneha Kapoor</h3>
+      <div class="spec" style="font-size:0.75rem; color: var(--sea);">Surgical Assistant</div>
+      <p>Assists Dr. Sana Khan in sterile oral surgeries. Specialist in autoclave protocols.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Training & Tech Section -->
+<section class="section reveal">
+  <div class="gallery-grid">
+    <div class="gallery-main card-hover-fx" style="min-height: 350px;">
+      <img src="assets/gallery_side_2.webp" alt="Doctors collaborating on treatment plan">
+    </div>
+    <div class="gallery-side" style="justify-content: center; padding: 40px;">
+      <span class="kicker">Clinical Excellence</span>
+      <h2 style="font-size:2rem; margin-bottom: 16px;">We practice continuing education.</h2>
+      <p style="color:var(--ink-soft); line-height:1.6; margin-bottom:24px;">Dental technology moves fast. Our clinical team participates in weekly training sessions, international aesthetic congresses, and sterile validation courses to offer the highest levels of dental expertise in India.</p>
+      <div>
+        <button class="btn btn-dark" onclick="window.location.href='services.html'">Explore our technology</button>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom:12px;">
+            <a href="index.html" style="text-decoration:none; display:flex; align-items:center;">
+              <img src="assets/stackly_logo.webp" alt="Stackly Logo">
+            </a>
+          </div>
+          <p style="color:var(--ink-soft);font-size:0.88rem;max-width:32ch;line-height:1.55;">Neighborhood dental care with real-time booking and no waiting-room forms.</p>
+          <div class="social-links" style="display: flex; gap: 16px; margin-top: 24px;">
+            <a href="404.html" aria-label="Facebook" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="404.html" aria-label="Instagram" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="404.html" aria-label="X" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg></a>
+            <a href="404.html" aria-label="LinkedIn" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+            <a href="404.html" aria-label="YouTube" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+          </div>
+          </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="login.html">Patient Login</a></li>
+            <li><a href="404.html">FAQ & Help Center</a></li>
+            <li><a href="404.html">Billing & Insurance</a></li>
+            <li><a href="404.html">Emergency Care</a></li>
+            <li><a href="404.html">Telehealth Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact & Subscribe</h4>
+          <p style="color:var(--ink-soft); font-size:0.9rem; line-height:1.6; margin-bottom:16px;">
+            hello@stackly.com<br>
+            +91 98765 43210
+          </p>
+          <form style="display:flex; flex-direction:column; gap:10px;" onsubmit="return handleNewsletter(event)">
+            <input type="email" placeholder="Email address" required style="width:100%; height:44px; padding:0 14px; border-radius:8px; border:1px solid rgba(15,23,42,0.15); font-family:inherit; font-size:0.9rem; background:var(--porcelain); outline:none; box-sizing:border-box;">
+            <button type="submit" style="width:100%; height:44px; padding:0 18px; border-radius:8px; background:var(--coral); color:#fff; border:none; font-weight:700; cursor:pointer; box-sizing:border-box; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span style="color:var(--ink-soft);">© 2026 Stackly Dental</span>
+        <div style="display:flex; gap:16px; flex-wrap:wrap;">
+          <a href="404.html" style="color:var(--ink-soft); text-decoration:none; transition:color 0.2s ease;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'">Privacy Policy</a>
+          <a href="404.html" style="color:var(--ink-soft); text-decoration:none; transition:color 0.2s ease;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'">Terms of Use</a>
+          <a href="404.html" style="color:var(--ink-soft); text-decoration:none; transition:color 0.2s ease;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'">Accessibility</a>
+        </div>
+      </div>
+    </footer>
+
+  <!-- Interactive Booking Modal -->
+  <div class="modal-overlay" id="booking-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h3 style="color:var(--ink);">Confirm your slot</h3>
+      <p>You are about to reserve the <strong id="modal-time-display" style="color:var(--ink);"></strong> slot for a general checkup at our Koramangala clinic.</p>
+      
+      <div class="field" style="text-align:left; margin-bottom: 20px;">
+        <label for="quick-phone" style="color:var(--ink);">Your Phone Number</label>
+        <input type="tel" id="quick-phone" placeholder="98765 43210" style="width:100%; padding:12px 16px; border-radius:8px; border:1px solid var(--line); margin-top:8px; font-family:inherit;" required>
+      </div>
+      
+      <button class="btn btn-primary btn-block" onclick="confirmBooking()">Confirm Booking</button>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+

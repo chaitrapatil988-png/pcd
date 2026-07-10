@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cusp Dental — Reset Password</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="logo" style="cursor:pointer;" onclick="window.location.href='index.html'">
+      <a href="index.html" style="text-decoration:none; display:flex; align-items:center;">
+        <img src="assets/stackly_logo.webp" alt="Stackly Logo" style="height: 120px; width: auto; object-fit: contain;">
+      </a>
+</div>
+    <button class="menu-toggle" onclick="toggleMenu(this)" aria-label="Toggle menu">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <div class="nav-links">
+      <button class="btn btn-ghost" onclick="window.location.href='404.html'">Back to Log In</button>
+    </div>
+  </div>
+  <div class="auth-wrap">
+    <div class="auth-side">
+      <svg class="bg-tooth" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.5 1 4 1 7 0 3 .5 5 2 5 1.5 0 1.5-3 1.5-5s.5-3 1.5-3 1.5 1 1.5 3 0 5 1.5 5c1.5 0 2-2 2-5 0-3 1-4.5 1-7 0-3.5-2.5-6-6-6z"/></svg>
+      <p class="quote">"Forgot my password once. Reset link came through in seconds."</p>
+      <p class="quote-by">— Sneha M., patient since 2022</p>
+    </div>
+    <div class="auth-form-col">
+      <div class="auth-box">
+        <h2>Reset your password</h2>
+        <p class="sub">Enter your email and we'll send you a reset link.</p>
+        <div class="success-msg" id="forgot-success">If that email is on file, a reset link is on its way.</div>
+        <form id="forgot-form" onsubmit="return handleForgot(event)">
+          <div class="field">
+            <label for="forgot-email">Email address</label>
+            <input type="email" id="forgot-email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Send reset link</button>
+        </form>
+        <div class="form-foot">Remembered it? <a class="link" href="login.html">Log in</a></div>
+        
+        <section style="margin-top:40px; background:var(--mint); border-radius:16px; padding:24px;">
+          <h4 style="margin:0 0 12px; font-size:0.95rem;">🔐 Password requirements</h4>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-soft); line-height:1.6;">To keep your account secure, your new password should be at least 8 characters long and contain a mix of letters, numbers, and special characters. We recommend using a unique password you haven't used on other sites.</p>
+        </section>
+        <section style="margin-top:20px; background: var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px;">
+          <h4 style="margin:0 0 12px; font-size:0.95rem;">📞 Still having trouble?</h4>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-soft); line-height:1.6;">If you don't receive the reset email within 5 minutes, check your spam folder. If the email on file is outdated, call our front desk at <strong>+91 80 4567 8901</strong> and we will update it manually for you.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section style="padding:60px 6vw; border-top:1px solid var(--line); background:var(--porcelain-dim);">
+    <div style="max-width:900px; margin:0 auto; text-align:center;">
+      <span class="kicker">Account Support</span>
+      <h2 style="font-size:1.8rem; margin-top:10px;">We are here to help</h2>
+      <p style="color:var(--ink-soft); margin-top:16px; line-height:1.6;">Our patient support team operates Mon–Sat from 9:00 AM to 7:00 PM at our Koramangala clinic. You can also reach us via email at <strong>hello@cuspdental.example</strong>.</p>
+      <div style="display:flex; gap:40px; justify-content:center; margin-top:30px; flex-wrap:wrap;">
+        <div>
+          <h4 style="margin:0; font-size:1rem;">Clinic Address</h4>
+          <p style="margin:8px 0 0; font-size:0.88rem; color:var(--ink-soft);">4th Block, 80 Feet Road<br>Koramangala, Bengaluru 560034</p>
+        </div>
+        <div>
+          <h4 style="margin:0; font-size:1rem;">Working Hours</h4>
+          <p style="margin:8px 0 0; font-size:0.88rem; color:var(--ink-soft);">Mon–Sat: 9:00 AM – 7:00 PM<br>Sunday: Emergency only</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+

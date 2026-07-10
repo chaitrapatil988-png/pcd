@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinic Hub - Stackly Dental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN - loaded async so it never blocks the page -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer onerror="window.Chart=function(){return{destroy:function(){}}};"></script>
+  <!-- Critical inline CSS: guarantees layout even if style.css fails -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Manrope', Arial, sans-serif; color: var(--ink); background-color: var(--porcelain); background-image: radial-gradient(circle at top right, rgba(20, 184, 166, 0.1), transparent 40%), radial-gradient(circle at bottom left, rgba(13, 148, 136, 0.08), transparent 40%), radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 32px 32px; background-attachment: fixed; }
+    .dash { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    .dash-sidebar {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      border-right: 1px solid rgba(255,255,255,0.08);
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .dash-main { padding: 32px 40px; min-width: 0; overflow: hidden; }
+    .dash-view { display: none; }
+    .dash-view.active { display: block; }
+    .dash-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--surface);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+    }
+    .dash-nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .dash-nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 14px; border-radius: 10px;
+      color: var(--ink); font-weight: 600; font-size: 0.93rem;
+      cursor: pointer; transition: all 0.2s ease; border: none; background: none;
+    }
+    .dash-nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .dash-nav-item:hover { background: rgba(255, 255, 255, 0.08); color: var(--ink); transform: translateX(4px); }
+    .dash-nav-item.active {
+      background: linear-gradient(135deg, #D97706, #B45309);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(217,119,6,0.35);
+      transform: none;
+    }
+    .dash-logout { margin-top: auto; }
+    .logo { display: flex; justify-content: center; align-items: center; width: 100%; }
+    .logo a { width: 100%; display: flex; justify-content: center; align-items: center; }
+    .dash-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+    .dash-top h1 { font-family: 'Fraunces', serif; font-size: 1.9rem; color: var(--ink); }
+    .dash-top p { color: var(--ink-soft); margin-top: 6px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 32px; }
+    .stat-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(0,0,0,0.4); border-color: rgba(255,255,255,0.15); }
+    .stat-card .label { font-size: 0.82rem; color: var(--ink-soft); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-card .value { font-family: 'Fraunces', serif; font-size: 2rem; margin-top: 8px; font-weight: 700; color: var(--ink); }
+    .stat-card .value.coral { background: linear-gradient(135deg, #FDBA74, #EA580C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .panel:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(0,0,0,0.35); }
+    .panel h3 { font-family: 'Fraunces', serif; color: var(--ink); margin-bottom: 16px; }
+    .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .chart-wrapper { position: relative; width: 100%; height: 320px; }
+    .avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #D97706, #B45309);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-family: 'Fraunces', serif; font-size: 1.1rem;
+    }
+    .sidebar-user-profile {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 0 24px; margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .sidebar-user-profile .avatar-box {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #D97706, #B45309);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-family: 'Fraunces', serif; font-size: 1.2rem;
+    }
+    .sidebar-user-profile .profile-name { font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+    .sidebar-user-profile .profile-role { font-size: 0.8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.05em; }
+    .sidebar-user-profile .profile-details { display: flex; flex-direction: column; }
+    .dash-search-container {
+      display: flex; align-items: center;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 99px; padding: 8px 16px;
+      width: 100%; max-width: 400px; box-shadow: 0 4px 10px rgba(255, 255, 255, 0.08);
+    }
+    .dash-search-container svg { width: 18px; height: 18px; color: var(--ink-soft); margin-right: 12px; }
+    .dash-search-container input { border: none; background: transparent; outline: none; width: 100%; font-size: 0.9rem; color: var(--ink); }
+    .dash-search-container input::placeholder { color: var(--ink-soft); }
+    .dash-topbar-actions { display: flex; align-items: center; gap: 16px; }
+    .icon-btn-round {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--ink); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 10px rgba(255, 255, 255, 0.08);
+    }
+    .icon-btn-round svg { width: 18px; height: 18px; }
+    .icon-btn-round:hover { background: var(--porcelain-dim); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(255, 255, 255, 0.12); }
+    .btn { padding: 12px 28px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; border: none; transition: all 0.2s ease; }
+    .btn-primary { background: linear-gradient(135deg, #D97706, #B45309); color: #fff; }
+    .btn-primary:hover { box-shadow: 0 6px 20px rgba(217,119,6,0.4); transform: translateY(-2px); }
+    .btn-ghost { background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--ink); }
+    .btn-ghost:hover { background: rgba(15, 23, 42, 0.95); }
+    .btn-block { width: 100%; }
+    .display { font-family: 'Fraunces', serif; }
+    .data-table { width: 100%; border-collapse: collapse; }
+    .data-table th { text-align: left; padding: 12px; color: var(--ink-soft); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 2px solid rgba(255, 255, 255, 0.08); }
+    .data-table td { padding: 12px; color: var(--ink); border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.9rem; }
+    .badge { padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; display: inline-block; }
+    .badge.paid { background: rgba(16,185,129,0.2); color: #34D399; border: 1px solid rgba(52,211,153,0.3); }
+    .badge.due { background: rgba(244,63,94,0.2); color: #FB7185; border: 1px solid rgba(251,113,133,0.3); }
+    .badge.upcoming { background: rgba(59,130,246,0.2); color: #60A5FA; border: 1px solid rgba(96,165,250,0.3); }
+    .badge.done { background: rgba(148,163,184,0.2); color: #94A3B8; border: 1px solid rgba(148,163,184,0.3); }
+    .appt-row { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .appt-info .s { color: #94A3B8; font-size: 0.85rem; }
+    .quick-actions { display: flex; flex-direction: column; gap: 8px; }
+    .quick-actions button {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--ink); padding: 12px 16px;
+      border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .quick-actions button:hover { background: rgba(15, 23, 42, 0.95); transform: translateX(4px); }
+    .quick-actions button svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .tabs { display: flex; gap: 6px; border-bottom: 1px solid rgba(15,23,42,0.1); margin-bottom: 24px; }
+    .tab-btn { padding: 10px 4px; font-weight: 700; font-size: 0.88rem; color: var(--ink-soft); border-bottom: 2px solid transparent; background: none; border-radius: 0; margin-right: 22px; cursor: pointer; border-top: none; border-left: none; border-right: none; }
+    .tab-btn.active { color: var(--ink); border-bottom-color: #D97706; }
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 7px; color: #94A3B8; }
+    .field input, .field select {
+      width: 100%; padding: 13px 15px; border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      font-family: inherit; font-size: 0.95rem;
+      background: var(--surface); color: var(--ink);
+    }
+    .field input:focus, .field select:focus { border-color: #D97706; outline: none; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .notification-dropdown {
+      position: absolute; top: 50px; right: 0; width: 320px;
+      background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.12);
+      border-radius: 12px; display: none; z-index: 100;
+    }
+    .notification-dropdown.active { display: block; }
+    .noti-header { display: flex; justify-content: space-between; padding: 16px; border-bottom: 1px solid rgba(15,23,42,0.1); font-size: 0.9rem; font-weight: 700; color: var(--ink); }
+    .noti-header a { font-size: 0.8rem; color: #D97706; }
+    .noti-list { max-height: 300px; overflow-y: auto; }
+    .badge-dot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; background: #F43F5E; border-radius: 50%; display: none; }
+    .slot-picker { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    .slot-pick-btn { padding: 10px 16px; border-radius: 10px; border: 1.5px solid rgba(255, 255, 255, 0.12); background: var(--surface); color: var(--ink); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .slot-pick-btn.selected { background: #D97706; color: #fff; border-color: #D97706; }
+    .slot-pick-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .menu-toggle {
+      display: none; background: linear-gradient(135deg, #D97706, #B45309); border: 1px solid rgba(255,255,255,0.25);
+      cursor: pointer; width: 46px; height: 46px; border-radius: 999px; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(217,119,6,0.28); color: #fff; margin: 0 0 16px auto; position: relative; z-index: 80;
+    }
+    .menu-toggle svg { width: 20px; height: 20px; }
+    .stat-card-icon { display: flex; align-items: center; justify-content: center; }
+    .error-msg { background: rgba(244,63,94,0.15); color: #FB7185; border: 1px solid rgba(251,113,133,0.3); padding: 11px 14px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 18px; display: none; font-weight: 600; }
+    .error-msg.show { display: block; }
+    .success-msg { background: rgba(16,185,129,0.15); color: #34D399; border: 1px solid rgba(52,211,153,0.3); padding: 11px 14px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 18px; display: none; font-weight: 600; }
+    .success-msg.show { display: block; }
+    a { text-decoration: none; color: inherit; }
+    .mobile-dash-topbar { display: none; }
+    
+    /* Mobile responsive */
+    @media (max-width: 880px) {
+      .dash { grid-template-columns: 1fr; }
+      .dash-main { padding: 18px 16px 24px; margin-top: 70px; }
+      .mobile-dash-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 90;
+        padding: 12px 16px;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 8px 20px rgba(255, 255, 255, 0.08);
+      }
+      .mobile-dash-topbar .mobile-logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .mobile-dash-topbar .mobile-logo img { height: 80px;
+        width: auto;
+      }
+      .mobile-dash-topbar { display: flex; }
+      .dash-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: min(86vw, 320px);
+        height: 100vh;
+        flex-direction: column;
+        overflow-y: auto;
+        padding: 20px 16px;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(24px);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 16px 0 36px rgba(255, 255, 255, 0.12);
+        z-index: 70;
+      }
+      .dash-sidebar.mobile-active {
+        transform: translateX(0);
+      }
+      .dash-sidebar .logo {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 16px;
+      }
+      .mobile-dash-topbar { display: flex; }
+      .dash-nav {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .dash-nav-item {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .dash-nav-item:hover {
+        transform: none;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .dash-logout {
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .stat-grid { grid-template-columns: 1fr; }
+      .dash-grid { grid-template-columns: 1fr; }
+      .field-row { grid-template-columns: 1fr; }
+      .menu-toggle {
+        display: flex;
+        margin: 0;
+        background: linear-gradient(135deg, #D97706, #B45309);
+        box-shadow: 0 10px 24px rgba(217, 119, 6, 0.28);
+        position: relative;
+        z-index: 95;
+        min-width: 46px;
+        min-height: 46px;
+      }
+      .sidebar-user-profile {
+        display: flex;
+        margin-bottom: 18px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+    }
+    /* Modal backdrop - HIDDEN by default, shown via JS */
+    .custom-modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .custom-modal-backdrop.active {
+      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .custom-modal-content {
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 32px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(15,23,42,0.24);
+      color: var(--ink);
+    }
+    .custom-modal-content h3 { font-family: 'Fraunces', serif; color: var(--ink); margin-bottom: 12px; }
+    .custom-modal-content p { color: var(--ink-soft); }
+    .modal-close-btn {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #94A3B8;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .modal-close-btn:hover { background: rgba(244,63,94,0.2); color: #FB7185; }
+    /* Toast notifications */
+    .toast-container { position: fixed; top: 20px; right: 20px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; }
+    .toast { padding: 14px 20px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; animation: slideIn 0.3s ease; }
+    .toast.success { background: rgba(16,185,129,0.9); color: #fff; }
+    .toast.error { background: rgba(244,63,94,0.9); color: #fff; }
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    /* Stat card internal layout */
+    .stat-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .stat-card-left {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .stat-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(217, 119, 6, 0.15);
+      border: 1px solid rgba(217, 119, 6, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #FDBA74;
+    }
+    .stat-card-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Panel head with title + tabs */
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .panel-head h3 { margin-bottom: 0; }
+
+    /* Data table wrapper */
+    .data-table-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Small button variant */
+    .btn-sm {
+      padding: 7px 16px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* Progress bar */
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #D97706, #FDBA74);
+      transition: width 0.6s ease;
+    }
+
+    /* Role selector */
+    .role-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .role-select-wrap label {
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+    .role-select-wrap select {
+      background: rgba(15,23,42,0.6);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #F8FAFC;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="dash">
+  <div class="mobile-dash-topbar">
+    <a href="index.html" class="mobile-logo" aria-label="Go to home">
+      <img src="assets/stackly_logo.webp" alt="Stackly Dental Logo" style="filter: brightness(0) invert(1); height: 64px; width: auto; object-fit: contain; margin-left: -12px;">
+    </a>
+    <button class="menu-toggle" onclick="toggleMenu(this)" aria-label="Toggle menu" style="margin: 0;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="dash-sidebar">
+    <div class="logo" style="padding: 0; margin-top: -36px; margin-bottom: -4px;">
+        <a href="index.html" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">
+          <img src="assets/stackly_logo.webp" alt="Stackly Dental Logo" style="filter: brightness(0) invert(1); height: 120px; width: auto; object-fit: contain; display:block; margin: 0 auto;">
+        </a>
+      </div>
+    <button class="menu-toggle" onclick="toggleMenu(this)" aria-label="Toggle menu" style="color: #fff;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    
+    <!-- Profile Info -->
+    <div class="sidebar-user-profile">
+      <div class="avatar-box" id="sidebar-avatar">P</div>
+      <div class="profile-details">
+        <span class="profile-name" id="sidebar-name">Priya Sharma</span>
+        <span class="profile-role" id="sidebar-role-label">Patient</span>
+        <span id="sidebar-email" style="display:flex; align-items:center; gap:5px; font-size:0.72rem; color:var(--ink-soft); margin-top:4px; word-break:break-all;">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:12px; height:12px; flex-shrink:0; stroke-width:2;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          priya.sharma@email.com
+        </span>
+      </div>
+    </div>
+
+    <!-- Oral Care Tip of the Day Widget -->
+    <!-- PATIENT NAV -->
+    <nav class="dash-nav" id="nav-patient">
+      <div class="dash-nav-item active" onclick="switchTab('dv-overview', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+        </svg>
+        Overview
+      </div>
+      <div class="dash-nav-item" onclick="switchTab('dv-appointments', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2-2v12a2 2 0 002 2z"></path>
+        </svg>
+        Appointments
+      </div>
+      <div class="dash-nav-item" onclick="switchTab('dv-records', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        Medical Records
+      </div>
+      <div class="dash-nav-item" onclick="switchTab('dv-pt-billing', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"></path>
+        </svg>
+        My Billing
+      </div>
+      <div class="dash-nav-item" onclick="switchTab('dv-pt-profile', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        Health Profile
+      </div>
+    </nav>
+
+    <!-- DENTIST NAV -->
+    <nav class="dash-nav" id="nav-dentist" style="display:none;">
+      <div class="dash-nav-item active" onclick="switchTab('dv-dr-schedule', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        Dr. Schedule
+      </div>
+      <div class="dash-nav-item" onclick="switchTab('dv-dr-patients', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        </svg>
+        Patients Directory
+      </div>
+      <div class="dash-nav-item" onclick="switchTab('dv-dr-notes', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+        </svg>
+        Clinical Notes
+      </div>
+      <div class="dash-nav-item" onclick="switchTab('dv-dr-prescriptions', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+        </svg>
+        Prescriptions
+      </div>
+      <div class="dash-nav-item" onclick="switchTab('dv-dr-earnings', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        My Earnings
+      </div>
+    </nav>
+
+    <!-- ADMIN NAV -->
+    <nav class="dash-nav" id="nav-admin" style="display:none;">
+      <div class="dash-nav-item active" onclick="switchTab('dv-ad-analytics', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+        </svg>
+        Clinic Analytics
+      </div>
+      <div class="dash-nav-item" onclick="switchTab('dv-ad-staff', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+        Staff Management
+      </div>
+      <div class="dash-nav-item" onclick="switchTab('dv-ad-billing', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"></path>
+        </svg>
+        Billing Overview
+      </div>
+      <div class="dash-nav-item" onclick="switchTab('dv-ad-reports', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        Reports & Exports
+      </div>
+      <div class="dash-nav-item" onclick="switchTab('dv-ad-settings', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+        Clinic Settings
+      </div>
+    </nav>
+
+    <div class="dash-logout">
+      <button class="btn btn-ghost btn-block" onclick="window.location.href='login.html'" style="background: rgba(15, 23, 42, 0.95); border-color: rgba(255, 255, 255, 0.12); color: var(--ink);">Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="dash-main">
+    
+    <!-- TOP ACTION BAR -->
+    <header class="dash-topbar">
+      <!-- Search Input -->
+      <div class="dash-search-container">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <input type="text" id="dash-global-search" placeholder="Search appointments, clinics..." oninput="handleGlobalSearch(this.value)">
+      </div>
+
+      <!-- Action Utilities -->
+      <div class="dash-topbar-actions">
+        <!-- Theme Toggle -->
+        <button class="icon-btn-round" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" id="theme-btn-icon">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+        </button>
+
+        <!-- Notification Trigger -->
+        <div style="position: relative;">
+          <button class="icon-btn-round" onclick="window.location.href='404.html'" title="Notifications">
+            <span class="badge-dot" id="noti-badge"></span>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+            </svg>
+          </button>
+
+          <!-- Dropdown List -->
+          <div class="notification-dropdown" id="noti-dropdown">
+            <div class="noti-header">
+              <span>Alerts & Notifications</span>
+              <a href="#" onclick="clearAllNotifications(); return false;">Clear All</a>
+            </div>
+            <div class="noti-list" id="noti-list-container">
+              <!-- Dynamically populated notifications -->
+            </div>
+          </div>
+        </div>
+
+        <div class="avatar" style="cursor: pointer;" onclick="window.location.href='404.html'">U</div>
+      </div>
+    </header>
+
+    <div class="dash-content-container">
+
+      <!-- ================== PATIENT VIEWS ================== -->
+      <div id="dv-overview" class="dash-view active">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">Welcome back, Priya</h1>
+            <p>Your dental care overview and current oral health checklist.</p>
+          </div>
+          <div class="stat-card-icon" style="background:var(--mint); width:50px; height:50px; border-radius:50%;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline>
+            </svg>
+          </div>
+        </div>
+        
+        <!-- Action triggers -->
+        <div style="display:flex; gap:12px; margin-bottom: 24px; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="switchTab('dv-appointments', document.querySelectorAll('#nav-patient .dash-nav-item')[1])">Book Appointment</button>
+          <button class="btn btn-ghost" onclick="openModal('msg-clinic')">Message Clinic</button>
+          <button class="btn btn-ghost" onclick="openModal('pay-bills')">Pay Balance Due</button>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Next Appointment</span>
+              <span class="value" style="font-size:1.8rem; margin-top:14px;">Oct 14, 2026</span>
+              <span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">10:00 AM • Routine Checkup</span>
+            </div>
+            <div class="stat-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="18" y2="10"></line></svg>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Balance Due</span>
+              <span class="value coral" style="font-size:1.8rem; margin-top:14px;" id="patient-balance-text">₹1,200.00</span>
+              <span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">Due by end of month</span>
+            </div>
+            <div class="stat-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Dental Records</span>
+              <span class="value" style="font-size:1.8rem; margin-top:14px;">2 Scans</span>
+              <span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">X-Rays loaded on Sep 10</span>
+            </div>
+            <div class="stat-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><line x1="10" y1="9" x2="8" y2="9"></line></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <!-- Upcoming Appointments -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Upcoming Appointments</h3>
+              <span class="badge upcoming">Scheduled</span>
+            </div>
+            <div id="patient-appt-list">
+              <div class="appt-row">
+                <div class="appt-date">
+                  <span class="d">14</span>
+                  <span class="m">Oct</span>
+                </div>
+                <div class="appt-info">
+                  <div class="t">Routine Checkup & Cleaning</div>
+                  <div class="s">Dr. Emily Chen • Room 2</div>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">Reschedule</button>
+              </div>
+              <div class="appt-row">
+                <div class="appt-date">
+                  <span class="d">02</span>
+                  <span class="m">Nov</span>
+                </div>
+                <div class="appt-info">
+                  <div class="t">Teeth Whitening Session</div>
+                  <div class="s">Dr. Emily Chen • Room 1</div>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">Reschedule</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Plaque & Dental Score Circular Chart -->
+          <div class="panel">
+            <h3>Oral Health Analysis</h3>
+            <p style="font-size:0.9rem; color:var(--ink-soft); margin-bottom:16px;">Biometric dental indicators from your checkup scan on Sep 10.</p>
+            <div class="chart-wrapper">
+              <canvas id="patientRadarChart"></canvas>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Billing History -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Billing Statements</h3>
+            <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">Download Ledger</button>
+          </div>
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Invoice Date</th>
+                  <th>Description</th>
+                  <th>Amount</th>
+                  <th>Payment Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sep 10, 2026</td>
+                  <td>Routine X-Ray & Comprehensive Consultation</td>
+                  <td>₹1,500.00</td>
+                  <td><span class="badge paid">Paid</span></td>
+                  <td><button class="btn btn-ghost btn-sm" onclick="openInvoiceModal('INV-9281', '₹1,500.00', 'Paid', 'Sep 10, 2026')">View Invoice</button></td>
+                </tr>
+                <tr>
+                  <td>Aug 05, 2026</td>
+                  <td>Laser Teeth Whitening Consultation & Sealant</td>
+                  <td>₹8,500.00</td>
+                  <td><span class="badge paid">Paid</span></td>
+                  <td><button class="btn btn-ghost btn-sm" onclick="openInvoiceModal('INV-8419', '₹8,500.00', 'Paid', 'Aug 05, 2026')">View Invoice</button></td>
+                </tr>
+                <tr>
+                  <td>Jul 12, 2026</td>
+                  <td>Fluoride Treatment & Hygienist Care</td>
+                  <td>₹1,200.00</td>
+                  <td><span class="badge due" id="table-due-badge">Outstanding</span></td>
+                  <td><button class="btn btn-primary btn-sm" onclick="openModal('pay-bills')">Pay Invoice</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- DV-APPOINTMENTS -->
+      <div id="dv-appointments" class="dash-view">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">My Appointments</h1>
+            <p>Schedule new visits or view appointment history.</p>
+          </div>
+        </div>
+        <div class="dash-grid">
+          <!-- Calendar Scheduling Form -->
+          <div class="panel">
+            <h3>Book New Appointment Slot</h3>
+            <form onsubmit="return handleBooking(event)" style="display:flex; flex-direction:column; gap:16px; margin-top:20px;">
+              <div class="field">
+                <label for="book-service">Dental Procedure / Treatment</label>
+                <select id="book-service" required style="width:100%; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font-family:inherit;">
+                  <option value="Scaling & Polish">Scaling & Polish (Routine Cleaning)</option>
+                  <option value="Composite Tooth Filling">Composite Fillings</option>
+                  <option value="Teeth Whitening">Laser Whitening</option>
+                  <option value="Root Canal Treatment">Root Canal (RCT)</option>
+                  <option value="Orthodontic Consultation">Invisalign/Braces Consultation</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="book-date">Choose Date</label>
+                  <input type="date" id="book-date" required style="width:100%; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font-family:inherit;">
+                </div>
+                <div class="field">
+                  <label>Available Slot</label>
+                  <div class="slot-picker" id="slot-picker">
+                    <button type="button" class="slot-pick-btn" onclick="pickSlot(this)">09:00 AM</button>
+                    <button type="button" class="slot-pick-btn" onclick="pickSlot(this)">10:30 AM</button>
+                    <button type="button" class="slot-pick-btn" onclick="pickSlot(this)">02:00 PM</button>
+                    <button type="button" class="slot-pick-btn" onclick="pickSlot(this)">03:30 PM</button>
+                  </div>
+                </div>
+              </div>
+              <div class="success-msg" id="booking-success" style="margin-top:10px;">Booking request sent! A confirmation sms is on its way.</div>
+              <button type="submit" class="btn btn-primary" style="margin-top:10px;">Send Booking Request</button>
+            </form>
+          </div>
+
+          <!-- Appointments List -->
+          <div class="panel">
+            <h3>Visit & Treatment History</h3>
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Physician</th>
+                    <th>Procedure</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="appt-list">
+                  <tr>
+                    <td>Oct 14, 2026</td>
+                    <td>Dr. Emily Chen</td>
+                    <td>Regular Cleaning</td>
+                    <td><span class="badge upcoming">Upcoming</span></td>
+                  </tr>
+                  <tr>
+                    <td>Nov 02, 2026</td>
+                    <td>Dr. Emily Chen</td>
+                    <td>Whitening session</td>
+                    <td><span class="badge upcoming">Upcoming</span></td>
+                  </tr>
+                  <tr>
+                    <td>Sep 10, 2026</td>
+                    <td>Dr. Michael Smith</td>
+                    <td>Initial consultation</td>
+                    <td><span class="badge done">Completed</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- DV-RECORDS -->
+      <div id="dv-records" class="dash-view">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">Medical Records</h1>
+            <p>Access X-Rays, treatment summaries, and prescriptions.</p>
+          </div>
+        </div>
+        <div class="dash-grid">
+          <div class="panel">
+            <h3>Uploaded Files & Scans</h3>
+            <div class="appt-row">
+              <div class="file-icon">XR</div>
+              <div class="appt-info">
+                <div class="t">Panoramic Dental X-Ray Scan</div>
+                <div class="s">Added Sep 10, 2026 • 3.2 MB • High Resolution PNG</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openModal('view-xray')">View Scan</button>
+            </div>
+            <div class="appt-row">
+              <div class="file-icon">RX</div>
+              <div class="appt-info">
+                <div class="t">Dental Amoxicillin Prescription</div>
+                <div class="s">Added Sep 10, 2026 • 120 KB • Secure PDF</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">Download</button>
+            </div>
+          </div>
+          
+          <div class="panel">
+            <h3>Patient Medical Form</h3>
+            <p style="font-size:0.9rem; color:var(--ink-soft); margin-bottom:16px;">Keep allergies, current medications, and cardiac medical records up to date.</p>
+            <button class="btn btn-primary btn-block" onclick="openModal('med-history')">Edit Medical Form</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================== PATIENT: MY BILLING ================== -->
+      <div id="dv-pt-billing" class="dash-view">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">My Billing &amp; Payments</h1>
+            <p>Review your invoices, payment history, and insurance claims.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openModal('pay-bills')">Pay Balance Due</button>
+        </div>
+
+        <div class="stat-grid" style="margin-bottom:28px;">
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Outstanding Balance</span>
+              <span class="value coral" id="pt-balance-val">₹1,200.00</span>
+              <span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">Invoice INV-8420 pending</span>
+            </div>
+            <div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Total Paid (All Time)</span>
+              <span class="value">₹12,400.00</span>
+              <span style="font-size:0.85rem; color:var(--sea); font-weight:600; margin-top:8px;">8 invoices settled</span>
+            </div>
+            <div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Insurance Covered</span>
+              <span class="value">₹3,600.00</span>
+              <span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">Via Star Health Policy</span>
+            </div>
+            <div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Invoice History</h3>
+            <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">Download All</button>
+          </div>
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr><th>Invoice #</th><th>Service</th><th>Date</th><th>Amount</th><th>Mode</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>INV-8420</td><td>Fluoride &amp; Hygiene Session</td><td>Jul 1, 2026</td><td>₹1,200</td><td>—</td><td><span class="badge due">Pending</span></td></tr>
+                <tr><td>INV-8215</td><td>Scaling &amp; Polishing</td><td>Mar 14, 2026</td><td>₹1,500</td><td>UPI (GPay)</td><td><span class="badge paid">Paid</span></td></tr>
+                <tr><td>INV-8014</td><td>Routine Checkup</td><td>Jan 20, 2026</td><td>₹800</td><td>PhonePe</td><td><span class="badge paid">Paid</span></td></tr>
+                <tr><td>INV-7890</td><td>X-Ray &amp; Panoramic Scan</td><td>Sep 10, 2025</td><td>₹2,200</td><td>Star Health</td><td><span class="badge paid">Insurance</span></td></tr>
+                <tr><td>INV-7755</td><td>Cavity Filling (×2)</td><td>Jul 3, 2025</td><td>₹3,400</td><td>HDFC Card</td><td><span class="badge paid">Paid</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================== PATIENT: HEALTH PROFILE ================== -->
+      <div id="dv-pt-profile" class="dash-view">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">My Health Profile</h1>
+            <p>Personal details, allergies, medications, and dental health summary.</p>
+          </div>
+          <button class="btn btn-primary" onclick="window.location.href='404.html'">Save Profile</button>
+        </div>
+
+        <div class="dash-grid">
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <div class="panel">
+              <h3 style="margin-bottom:16px;">Personal Information</h3>
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                  <div class="field"><label>Full Name</label><input type="text" value="Priya Sharma" style="width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit;"></div>
+                  <div class="field"><label>Date of Birth</label><input type="date" value="1994-06-15" style="width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit;"></div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                  <div class="field"><label>Phone</label><input type="text" value="+91 98201 34567" style="width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit;"></div>
+                  <div class="field"><label>Email</label><input type="email" value="priya.sharma@email.com" style="width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit;"></div>
+                </div>
+                <div class="field"><label>Home Address</label><input type="text" value="14B, Koregaon Park, Pune 411001" style="width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit;"></div>
+                <div class="field"><label>Assigned Dentist</label><input type="text" value="Dr. Vinay Verma" readonly style="width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--porcelain-dim); color:var(--ink-soft); font-family:inherit;"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin-bottom:16px;">Dental Health Summary</h3>
+              <div style="display:flex; flex-direction:column; gap:12px; font-size:0.88rem;">
+                <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line);"><span style="color:var(--ink-soft);">Last Visit</span><strong>Sep 10, 2026 — Fluoride Treatment</strong></div>
+                <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line);"><span style="color:var(--ink-soft);">Next Appointment</span><strong>Oct 14, 2026 — Routine Checkup</strong></div>
+                <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line);"><span style="color:var(--ink-soft);">Total Visits</span><strong>12 visits since 2022</strong></div>
+                <div style="display:flex; justify-content:space-between; padding:10px 0;"><span style="color:var(--ink-soft);">Oral Health Score</span><strong style="color:var(--sea);">86 / 100 (Good)</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <div class="panel">
+              <h3 style="margin-bottom:16px;">Medical Conditions &amp; Allergies</h3>
+              <div style="display:flex; flex-direction:column; gap:12px; font-size:0.9rem;">
+                <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;">
+                  <div><div style="font-weight:600;">Penicillin Allergy</div><div style="font-size:0.8rem; color:var(--coral);">⚠ Active — inform dentist before any procedure</div></div>
+                  <input type="checkbox" checked style="width:18px; height:18px; cursor:pointer; accent-color:var(--coral);">
+                </label>
+                <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; padding-top:12px; border-top:1px solid var(--line);">
+                  <div><div style="font-weight:600;">Diabetes / High Blood Sugar</div><div style="font-size:0.8rem; color:var(--ink-soft);">Not applicable</div></div>
+                  <input type="checkbox" style="width:18px; height:18px; cursor:pointer; accent-color:var(--coral);">
+                </label>
+                <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; padding-top:12px; border-top:1px solid var(--line);">
+                  <div><div style="font-weight:600;">Cardiac / Heart Condition</div><div style="font-size:0.8rem; color:var(--ink-soft);">Not applicable</div></div>
+                  <input type="checkbox" style="width:18px; height:18px; cursor:pointer; accent-color:var(--coral);">
+                </label>
+                <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; padding-top:12px; border-top:1px solid var(--line);">
+                  <div><div style="font-weight:600;">Blood Thinners / Bleeding Disorder</div><div style="font-size:0.8rem; color:var(--ink-soft);">Not applicable</div></div>
+                  <input type="checkbox" style="width:18px; height:18px; cursor:pointer; accent-color:var(--coral);">
+                </label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin-bottom:16px;">Insurance Details</h3>
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="field"><label>Insurance Provider</label><input type="text" value="Star Health Insurance" style="width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit;"></div>
+                <div class="field"><label>Policy Number</label><input type="text" value="SHI-09234-PQ" style="width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit;"></div>
+                <div class="field"><label>Coverage Limit (Annual)</label><input type="text" value="₹1,00,000" style="width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================== DENTIST VIEWS ================== -->
+      <div id="dv-dr-schedule" class="dash-view">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">Dentist Worklist & Schedule</h1>
+            <p>Welcome back, Dr. Verma. You have 3 clinical slots today.</p>
+          </div>
+          <div class="avatar">V</div>
+        </div>
+        
+        <div style="display:flex; gap:12px; margin-bottom: 24px; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="window.location.href='404.html'">Start Teleconsult Call</button>
+          <button class="btn btn-ghost" onclick="window.location.href='404.html'">Block Calendar Time</button>
+          <button class="btn btn-ghost" onclick="window.location.href='404.html'">Print Day Schedule</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Booked Sessions</span>
+              <span class="value">3 Sessions</span>
+              <span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">All clinical staff alert</span>
+            </div>
+            <div class="stat-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Estimated Revenue</span>
+              <span class="value coral">₹12,250.00</span>
+              <span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">Based on current bookings</span>
+            </div>
+            <div class="stat-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Daily Goal Completion</span>
+              <span class="value">60%</span>
+              <span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">3 of 5 procedures completed</span>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" style="width: 60%;"></div>
+              </div>
+            </div>
+            <div class="stat-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <!-- Daily Schedule -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Today's Clinical Grid</h3>
+              <div class="tabs" style="margin-bottom:0; border-bottom:none;">
+                <button class="tab-btn active">Today</button>
+                <button class="tab-btn" onclick="window.location.href='404.html'">Tomorrow</button>
+              </div>
+            </div>
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Time Slot</th>
+                    <th>Patient</th>
+                    <th>Procedure</th>
+                    <th>Clinic Notes</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>09:00 AM</td>
+                    <td>Michael Chang</td>
+                    <td>Root Canal Prep</td>
+                    <td><span style="color: #EF4444; font-weight:700;">Allergy: Penicillin</span></td>
+                    <td><button class="btn btn-primary btn-sm" onclick="window.location.href='404.html'">Open Chart</button></td>
+                  </tr>
+                  <tr>
+                    <td>10:00 AM</td>
+                    <td>Priya Sharma</td>
+                    <td>Dental Scan & Consult</td>
+                    <td>Gingival bleeding watch</td>
+                    <td><button class="btn btn-primary btn-sm" onclick="window.location.href='404.html'">Open Chart</button></td>
+                  </tr>
+                  <tr>
+                    <td>11:30 AM</td>
+                    <td>David Alaba</td>
+                    <td>Cavity Tooth Filling</td>
+                    <td>Anxiety watch • Slow delivery</td>
+                    <td><button class="btn btn-primary btn-sm" onclick="window.location.href='404.html'">Open Chart</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Treatment volume stats chart -->
+          <div class="panel">
+            <h3>Treatment Analytics</h3>
+            <p style="font-size:0.9rem; color:var(--ink-soft); margin-bottom:16px;">Completed procedures count this month.</p>
+            <div class="chart-wrapper">
+              <canvas id="dentistTreatmentsChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- PATIENT DIRECTORY (DENTIST VIEW) -->
+      <div id="dv-dr-patients" class="dash-view">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">Clinic Patient Directory</h1>
+            <p>Browse and search detailed patient chart archives.</p>
+          </div>
+          <button class="btn btn-primary" onclick="window.location.href='404.html'">Enroll New Patient</button>
+        </div>
+        <div class="panel">
+          <div class="dash-search-container" style="max-width:100%; margin-bottom:20px;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <input type="text" id="patient-dir-search" placeholder="Filter patient records by name, health ID, or diagnostic tag..." oninput="handlePatientSearch(this.value)" style="border-radius:12px;">
+          </div>
+          <div class="data-table-wrapper">
+            <table class="data-table" id="directory-table">
+              <thead>
+                <tr>
+                  <th>Patient ID</th>
+                  <th>Patient Name</th>
+                  <th>Last Checkup</th>
+                  <th>Enrolled Procedures</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="directory-tbody">
+                <tr>
+                  <td>#PT-092</td>
+                  <td><strong>Priya Sharma</strong></td>
+                  <td>Sep 10, 2026</td>
+                  <td>4 Treatments Completed</td>
+                  <td>
+                    <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">Patient Ledger</button>
+                    <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">E-Prescribe</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#PT-104</td>
+                  <td><strong>Michael Chang</strong></td>
+                  <td>Aug 22, 2026</td>
+                  <td>1 Treatment Completed</td>
+                  <td>
+                    <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">Patient Ledger</button>
+                    <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">E-Prescribe</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#PT-112</td>
+                  <td><strong>Anita Patel</strong></td>
+                  <td>Oct 01, 2026</td>
+                  <td>2 Treatments Completed</td>
+                  <td>
+                    <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">Patient Ledger</button>
+                    <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">E-Prescribe</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#PT-125</td>
+                  <td><strong>Rajesh Kumar</strong></td>
+                  <td>Sep 18, 2026</td>
+                  <td>5 Treatments Completed</td>
+                  <td>
+                    <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">Patient Ledger</button>
+                    <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">E-Prescribe</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================== DENTIST: CLINICAL NOTES ================== -->
+      <div id="dv-dr-notes" class="dash-view">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">Clinical Notes</h1>
+            <p>Session-by-session observations, diagnoses, and follow-up actions.</p>
+          </div>
+          <button class="btn btn-primary" onclick="window.location.href='404.html'">+ New Session Note</button>
+        </div>
+
+        <div class="stat-grid" style="margin-bottom:28px;">
+          <div class="stat-card"><div class="stat-card-left"><span class="label">Notes This Month</span><span class="value">24</span><span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">8 requiring follow-up</span></div><div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg></div></div>
+          <div class="stat-card"><div class="stat-card-left"><span class="label">Avg. Session Duration</span><span class="value">34 min</span><span style="font-size:0.85rem; color:var(--sea); font-weight:600; margin-top:8px;">↑ 5 min vs last month</span></div><div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div></div>
+          <div class="stat-card"><div class="stat-card-left"><span class="label">Critical Alerts</span><span class="value coral">3 Active</span><span style="font-size:0.85rem; color:var(--coral); font-weight:600; margin-top:8px;">Allergy flags on file</span></div><div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Recent Session Notes</h3>
+            <input type="text" placeholder="Search notes..." oninput="filterTable(this.value,'notes-table')" style="padding:8px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit; font-size:0.85rem; width:180px;">
+          </div>
+          <div class="data-table-wrapper">
+            <table class="data-table" id="notes-table">
+              <thead><tr><th>Date</th><th>Patient</th><th>Procedure</th><th>Observations</th><th>Follow-up</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td>Jul 8, 2026</td><td><strong>Michael Chang</strong></td><td>Root Canal Prep</td><td>Allergy: Penicillin. Molar #36 accessed. No complications.</td><td>Jul 22 re-check</td><td><button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">View</button></td></tr>
+                <tr><td>Jul 7, 2026</td><td><strong>Priya Sharma</strong></td><td>Fluoride Treatment</td><td>Fluoride gel applied. Minor sensitivity noted on upper-left.</td><td>3-month checkup</td><td><button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">View</button></td></tr>
+                <tr><td>Jul 5, 2026</td><td><strong>Anita Patel</strong></td><td>Implant Follow-up</td><td>Osseointegration on track. Gum tissue healing well.</td><td>Aug 1 imaging</td><td><button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">View</button></td></tr>
+                <tr><td>Jul 3, 2026</td><td><strong>Rajesh Kumar</strong></td><td>Scaling &amp; Polishing</td><td>Heavy calculus on lower molars. Full quadrant cleaned.</td><td>6-month recall</td><td><button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">View</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================== DENTIST: PRESCRIPTIONS ================== -->
+      <div id="dv-dr-prescriptions" class="dash-view">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">E-Prescriptions</h1>
+            <p>Issue, track, and manage digital prescriptions for your patients.</p>
+          </div>
+          <button class="btn btn-primary" onclick="window.location.href='404.html'">+ New E-Prescription</button>
+        </div>
+
+        <div class="stat-grid" style="margin-bottom:28px;">
+          <div class="stat-card"><div class="stat-card-left"><span class="label">Issued This Month</span><span class="value">18</span><span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">Across 12 patients</span></div><div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg></div></div>
+          <div class="stat-card"><div class="stat-card-left"><span class="label">Awaiting Pickup</span><span class="value coral">4</span><span style="font-size:0.85rem; color:var(--coral); font-weight:600; margin-top:8px;">At linked pharmacy</span></div><div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg></div></div>
+          <div class="stat-card"><div class="stat-card-left"><span class="label">Antibiotic Scripts</span><span class="value">6</span><span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">Flagged for review</span></div><div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path></svg></div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Recent Prescriptions</h3><button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">Export Log</button></div>
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead><tr><th>Rx #</th><th>Patient</th><th>Medication</th><th>Dosage</th><th>Duration</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Rx-2140</td><td>Michael Chang</td><td>Amoxicillin 500mg</td><td>1 cap × 3/day</td><td>5 days</td><td>Jul 8, 2026</td><td><span class="badge due">Pending Pickup</span></td></tr>
+                <tr><td>Rx-2139</td><td>Priya Sharma</td><td>Sensodyne Pro (OTC)</td><td>Twice daily</td><td>Ongoing</td><td>Jul 7, 2026</td><td><span class="badge paid">Dispensed</span></td></tr>
+                <tr><td>Rx-2138</td><td>Anita Patel</td><td>Ibuprofen 400mg</td><td>1 tab × 2/day (after food)</td><td>3 days</td><td>Jul 5, 2026</td><td><span class="badge paid">Dispensed</span></td></tr>
+                <tr><td>Rx-2137</td><td>Rajesh Kumar</td><td>Chlorhexidine 0.2% Mouthwash</td><td>10ml × 2/day</td><td>10 days</td><td>Jul 3, 2026</td><td><span class="badge paid">Dispensed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================== DENTIST: MY EARNINGS ================== -->
+      <div id="dv-dr-earnings" class="dash-view">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">My Earnings</h1>
+            <p>Track your consultation fees, session revenues, and monthly payout summary.</p>
+          </div>
+          <button class="btn btn-ghost" onclick="window.location.href='404.html'">Download Payslip</button>
+        </div>
+
+        <div class="stat-grid" style="margin-bottom:28px;">
+          <div class="stat-card"><div class="stat-card-left"><span class="label">This Month (MTD)</span><span class="value coral">₹48,200</span><span style="font-size:0.85rem; color:var(--sea); font-weight:600; margin-top:8px;">↑ 11% vs last month</span></div><div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"></path></svg></div></div>
+          <div class="stat-card"><div class="stat-card-left"><span class="label">Sessions Billed</span><span class="value">38</span><span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">Avg. ₹1,268 per session</span></div><div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div></div>
+          <div class="stat-card"><div class="stat-card-left"><span class="label">YTD Total</span><span class="value">₹3,14,500</span><span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">FY 2026 (Apr–Jul)</span></div><div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div></div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="panel">
+            <h3 style="margin-bottom:16px;">Monthly Breakdown</h3>
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead><tr><th>Month</th><th>Sessions</th><th>Revenue</th><th>Bonus</th><th>Net Payout</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Jul 2026</strong></td><td>38</td><td>₹48,200</td><td>₹2,000</td><td><strong style="color:var(--sea);">₹50,200</strong></td></tr>
+                  <tr><td>Jun 2026</td><td>41</td><td>₹43,400</td><td>₹0</td><td>₹43,400</td></tr>
+                  <tr><td>May 2026</td><td>35</td><td>₹38,700</td><td>₹1,500</td><td>₹40,200</td></tr>
+                  <tr><td>Apr 2026</td><td>44</td><td>₹52,100</td><td>₹2,500</td><td>₹54,600</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-bottom:16px;">Top Revenue Procedures</h3>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="appt-row">
+                <div class="stat-card-icon" style="width:36px;height:36px;flex-shrink:0;background:var(--porcelain-dim);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+                <div class="appt-info"><div class="t">Root Canal Procedures</div><div class="s">8 sessions · ₹68,000 total</div></div>
+                <span class="badge paid">Top</span>
+              </div>
+              <div class="appt-row">
+                <div class="stat-card-icon" style="width:36px;height:36px;flex-shrink:0;background:var(--porcelain-dim);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+                <div class="appt-info"><div class="t">Scaling &amp; Polishing</div><div class="s">14 sessions · ₹21,000 total</div></div>
+                <span class="badge paid">&nbsp;</span>
+              </div>
+              <div class="appt-row">
+                <div class="stat-card-icon" style="width:36px;height:36px;flex-shrink:0;background:var(--porcelain-dim);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+                <div class="appt-info"><div class="t">Implant Consultations</div><div class="s">3 sessions · ₹15,000 total</div></div>
+                <span class="badge paid">&nbsp;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================== ADMIN VIEWS ================== -->
+      <div id="dv-ad-analytics" class="dash-view">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">Practice Financials & Analytics</h1>
+            <p>General metrics dashboard for administrators.</p>
+          </div>
+          <div class="avatar">A</div>
+        </div>
+        
+        <div style="display:flex; gap:12px; margin-bottom: 24px; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="openModal('financial-report')">Generate Audit Report</button>
+          <button class="btn btn-ghost" onclick="openModal('roster-scheduler')">Roster Shift Scheduler</button>
+          <button class="btn btn-ghost" onclick="openModal('fee-schedule')">Configure Fee Schedule</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Monthly Net Revenue</span>
+              <span class="value coral">₹3,24,500.00</span>
+              <span style="font-size:0.85rem; color:var(--sea); font-weight:600; margin-top:8px;">↑ 12.4% vs last period</span>
+            </div>
+            <div class="stat-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">New Enrollments (MTD)</span>
+              <span class="value">84 Patients</span>
+              <span style="font-size:0.85rem; color:var(--sea); font-weight:600; margin-top:8px;">↑ 8% vs last month</span>
+            </div>
+            <div class="stat-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Patient Retention Score</span>
+              <span class="value">96.8%</span>
+              <span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">Industry high score benchmark</span>
+            </div>
+            <div class="stat-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+          </div>
+        </div>
+        
+        <div class="dash-grid">
+          <!-- Revenue trend line chart -->
+          <div class="panel">
+            <h3>Revenue Growth & Enrollment Forecast</h3>
+            <div class="chart-wrapper">
+              <canvas id="adminFinancialChart"></canvas>
+            </div>
+          </div>
+          
+          <!-- Staff Shifts -->
+          <div class="panel">
+            <h3>Staff & Medical Rosters</h3>
+            <div class="appt-row">
+              <div class="avatar" style="width:36px; height:36px; font-size:0.9rem; background:#E0F2FE; color:#0284C7;">E</div>
+              <div class="appt-info">
+                <div class="t">Dr. Emily Chen</div>
+                <div class="s">Active • In Clinic Surgery</div>
+              </div>
+              <span class="badge paid">ON SHIFT</span>
+            </div>
+            <div class="appt-row">
+              <div class="avatar" style="width:36px; height:36px; font-size:0.9rem; background:#E0F2FE; color:#0284C7;">V</div>
+              <div class="appt-info">
+                <div class="t">Dr. Vinay Verma</div>
+                <div class="s">Active • Outpatient Consultation</div>
+              </div>
+              <span class="badge paid">ON SHIFT</span>
+            </div>
+            <div class="appt-row">
+              <div class="avatar" style="width:36px; height:36px; font-size:0.9rem; background:rgba(255,255,255,0.1); color:var(--ink-soft);">M</div>
+              <div class="appt-info">
+                <div class="t">Dr. Michael Smith</div>
+                <div class="s">Rostered Off today</div>
+              </div>
+              <span class="badge done">STANDBY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clinic Billing Statements Ledger -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Clinic Transactions Ledger</h3>
+            <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">CSV Ledger Export</button>
+          </div>
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Patient Name</th>
+                  <th>Settled Value</th>
+                  <th>Payment Type</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>TXN-84910</td>
+                  <td>Priya Sharma</td>
+                  <td>₹1,500.00</td>
+                  <td>UPI (GPay)</td>
+                  <td><span class="badge paid">Paid</span></td>
+                </tr>
+                <tr>
+                  <td>TXN-84909</td>
+                  <td>Michael Chang</td>
+                  <td>₹4,500.00</td>
+                  <td>HDFC Credit Card</td>
+                  <td><span class="badge paid">Paid</span></td>
+                </tr>
+                <tr>
+                  <td>TXN-84908</td>
+                  <td>Lisa Taylor</td>
+                  <td>₹1,200.00</td>
+                  <td>Star Health Insurance Reimbursement</td>
+                  <td><span class="badge due">Awaiting Settlement</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================== ADMIN: STAFF MANAGEMENT ================== -->
+      <div id="dv-ad-staff" class="dash-view">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">Staff Management</h1>
+            <p>Full-time, part-time, and consultant staff registry for Stackly Dental.</p>
+          </div>
+          <button class="btn btn-primary" onclick="window.location.href='404.html'">+ Add Staff</button>
+        </div>
+
+        <div class="stat-grid" style="margin-bottom:28px;">
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Total Staff</span>
+              <span class="value">18 Members</span>
+              <span style="font-size:0.85rem; color:var(--sea); font-weight:600; margin-top:8px;">3 new this quarter</span>
+            </div>
+            <div class="stat-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Currently On Shift</span>
+              <span class="value coral">6 Active</span>
+              <span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">As of today, 9:00 AM shift</span>
+            </div>
+            <div class="stat-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Open Positions</span>
+              <span class="value">2 Vacancies</span>
+              <span style="font-size:0.85rem; color:var(--coral); font-weight:600; margin-top:8px;">Dental Hygienist × 2</span>
+            </div>
+            <div class="stat-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Staff Directory</h3>
+            <div style="display:flex; gap:8px;">
+              <input type="text" placeholder="Search staff..." oninput="filterTable(this.value,'staff-dir-table')" style="padding:8px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit; font-size:0.85rem; width:180px;">
+              <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">Export CSV</button>
+            </div>
+          </div>
+          <div class="data-table-wrapper">
+            <table class="data-table" id="staff-dir-table">
+              <thead>
+                <tr><th>Staff ID</th><th>Name</th><th>Role</th><th>Department</th><th>Shift</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>#S-001</td><td><strong>Dr. Emily Chen</strong></td><td>Senior Dentist</td><td>Clinical</td><td>Full Day</td><td><span class="badge paid">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">View Profile</button></td></tr>
+                <tr><td>#S-002</td><td><strong>Dr. Vinay Verma</strong></td><td>Orthodontist</td><td>Clinical</td><td>Afternoon</td><td><span class="badge paid">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">View Profile</button></td></tr>
+                <tr><td>#S-003</td><td><strong>Dr. Michael Smith</strong></td><td>Endodontist</td><td>Surgery</td><td>On Leave</td><td><span class="badge done">On Leave</span></td><td><button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">View Profile</button></td></tr>
+                <tr><td>#S-004</td><td><strong>Meera Nair</strong></td><td>Dental Hygienist</td><td>Hygiene</td><td>Morning</td><td><span class="badge paid">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">View Profile</button></td></tr>
+                <tr><td>#S-005</td><td><strong>Rohan Das</strong></td><td>Front Desk</td><td>Reception</td><td>Full Day</td><td><span class="badge paid">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">View Profile</button></td></tr>
+                <tr><td>#S-006</td><td><strong>Sunita Pillai</strong></td><td>Billing Executive</td><td>Finance</td><td>Morning</td><td><span class="badge due">Part-Time</span></td><td><button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">View Profile</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================== ADMIN: BILLING OVERVIEW ================== -->
+      <div id="dv-ad-billing" class="dash-view">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">Billing Overview</h1>
+            <p>Revenue tracking, outstanding dues, and insurance claim statuses.</p>
+          </div>
+          <button class="btn btn-primary" onclick="window.location.href='404.html'">+ New Invoice</button>
+        </div>
+
+        <div class="stat-grid" style="margin-bottom:28px;">
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Total Collected (MTD)</span>
+              <span class="value coral">₹3,24,500</span>
+              <span style="font-size:0.85rem; color:var(--sea); font-weight:600; margin-top:8px;">↑ 12.4% vs last month</span>
+            </div>
+            <div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Outstanding Dues</span>
+              <span class="value">₹18,200</span>
+              <span style="font-size:0.85rem; color:var(--coral); font-weight:600; margin-top:8px;">7 invoices pending</span>
+            </div>
+            <div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-left">
+              <span class="label">Insurance Claims</span>
+              <span class="value">₹42,000</span>
+              <span style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">3 awaiting approval</span>
+            </div>
+            <div class="stat-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Invoice Ledger</h3>
+            <div style="display:flex; gap:8px;">
+              <select style="padding:8px 12px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit; font-size:0.85rem;" onchange="window.location.href='404.html'">
+                <option>All Statuses</option><option>Paid</option><option>Pending</option><option>Overdue</option>
+              </select>
+              <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">Export</button>
+            </div>
+          </div>
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr><th>Invoice #</th><th>Patient</th><th>Treatment</th><th>Amount</th><th>Date</th><th>Payment Mode</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>INV-8420</td><td>Priya Sharma</td><td>Fluoride & Hygiene</td><td>₹1,200</td><td>Jul 1, 2026</td><td>UPI (GPay)</td><td><span class="badge paid">Paid</span></td></tr>
+                <tr><td>INV-8419</td><td>Michael Chang</td><td>Root Canal (Single)</td><td>₹8,500</td><td>Jun 28, 2026</td><td>HDFC Credit</td><td><span class="badge paid">Paid</span></td></tr>
+                <tr><td>INV-8418</td><td>Lisa Taylor</td><td>Scaling & Polishing</td><td>₹1,200</td><td>Jun 25, 2026</td><td>Star Health Insurance</td><td><span class="badge due">Pending</span></td></tr>
+                <tr><td>INV-8417</td><td>Anita Patel</td><td>Dental Implant (×1)</td><td>₹35,000</td><td>Jun 20, 2026</td><td>NEFT Transfer</td><td><span class="badge paid">Paid</span></td></tr>
+                <tr><td>INV-8416</td><td>Rajesh Kumar</td><td>Whitening Consultation</td><td>₹5,000</td><td>Jun 18, 2026</td><td>PhonePe UPI</td><td><span class="badge due">Overdue</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================== ADMIN: REPORTS & EXPORTS ================== -->
+      <div id="dv-ad-reports" class="dash-view">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">Reports &amp; Exports</h1>
+            <p>Generate, schedule, and download practice reports and financial statements.</p>
+          </div>
+        </div>
+
+        <div class="dash-grid" style="margin-bottom:28px;">
+          <!-- Quick Report Cards -->
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="panel" style="cursor:pointer;" onclick="openModal('financial-report')">
+              <div style="display:flex; align-items:center; gap:16px;">
+                <div class="stat-card-icon" style="width:48px;height:48px;flex-shrink:0;background:var(--porcelain-dim);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                </div>
+                <div>
+                  <div style="font-weight:700; margin-bottom:4px;">Financial Audit Report</div>
+                  <div style="font-size:0.82rem; color:var(--ink-soft);">Revenue, expenses, and tax summary for selected fiscal period.</div>
+                </div>
+                <button class="btn btn-primary" style="margin-left:auto;">Generate</button>
+              </div>
+            </div>
+            <div class="panel" style="cursor:pointer;" onclick="window.location.href='404.html'">
+              <div style="display:flex; align-items:center; gap:16px;">
+                <div class="stat-card-icon" style="width:48px;height:48px;flex-shrink:0;background:var(--porcelain-dim);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+                </div>
+                <div>
+                  <div style="font-weight:700; margin-bottom:4px;">Patient Activity Report</div>
+                  <div style="font-size:0.82rem; color:var(--ink-soft);">New registrations, visits, and retention analytics.</div>
+                </div>
+                <button class="btn btn-ghost" style="margin-left:auto;">Export</button>
+              </div>
+            </div>
+            <div class="panel" style="cursor:pointer;" onclick="window.location.href='404.html'">
+              <div style="display:flex; align-items:center; gap:16px;">
+                <div class="stat-card-icon" style="width:48px;height:48px;flex-shrink:0;background:var(--porcelain-dim);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <div>
+                  <div style="font-weight:700; margin-bottom:4px;">Staff Performance Report</div>
+                  <div style="font-size:0.82rem; color:var(--ink-soft);">Productivity, appointment completion, and overtime tracking.</div>
+                </div>
+                <button class="btn btn-ghost" style="margin-left:auto;">Export</button>
+              </div>
+            </div>
+            <div class="panel" style="cursor:pointer;" onclick="window.location.href='404.html'">
+              <div style="display:flex; align-items:center; gap:16px;">
+                <div class="stat-card-icon" style="width:48px;height:48px;flex-shrink:0;background:var(--porcelain-dim);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                </div>
+                <div>
+                  <div style="font-weight:700; margin-bottom:4px;">Insurance Claims Summary</div>
+                  <div style="font-size:0.82rem; color:var(--ink-soft);">All submitted claims, settlement status, and reimbursement details.</div>
+                </div>
+                <button class="btn btn-ghost" style="margin-left:auto;">Export</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scheduled Reports Panel -->
+          <div class="panel">
+            <h3 style="margin-bottom:16px;">Scheduled Auto-Reports</h3>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="appt-row">
+                <div class="stat-card-icon" style="width:36px;height:36px;background:var(--porcelain-dim);flex-shrink:0;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </div>
+                <div class="appt-info">
+                  <div class="t">Monthly Revenue Summary</div>
+                  <div class="s">Auto-sends every 1st of the month · To: admin@stackly.in</div>
+                </div>
+                <span class="badge paid">Active</span>
+              </div>
+              <div class="appt-row">
+                <div class="stat-card-icon" style="width:36px;height:36px;background:var(--porcelain-dim);flex-shrink:0;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </div>
+                <div class="appt-info">
+                  <div class="t">Weekly Appointment Digest</div>
+                  <div class="s">Auto-sends every Monday · To: doctors@stackly.in</div>
+                </div>
+                <span class="badge paid">Active</span>
+              </div>
+              <div class="appt-row">
+                <div class="stat-card-icon" style="width:36px;height:36px;background:var(--porcelain-dim);flex-shrink:0;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </div>
+                <div class="appt-info">
+                  <div class="t">Quarterly Tax Statement</div>
+                  <div class="s">Paused · Last sent: Q1 FY 2026</div>
+                </div>
+                <span class="badge done">Paused</span>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="margin-top:16px; width:100%; justify-content:center;" onclick="window.location.href='404.html'">+ Schedule New Report</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================== ADMIN: CLINIC SETTINGS ================== -->
+      <div id="dv-ad-settings" class="dash-view">
+        <div class="dash-top">
+          <div>
+            <h1 class="display">Clinic Settings</h1>
+            <p>Manage practice information, notifications, integrations, and system preferences.</p>
+          </div>
+          <button class="btn btn-primary" onclick="saveClinicSettings()">Save Changes</button>
+        </div>
+
+        <div class="dash-grid">
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <!-- Practice Info -->
+            <div class="panel">
+              <h3 style="margin-bottom:16px;">Practice Information</h3>
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="field">
+                  <label>Clinic Name</label>
+                  <input type="text" value="Stackly Dental Clinic" style="width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit;">
+                </div>
+                <div class="field">
+                  <label>Registered Address</label>
+                  <input type="text" value="42, Baner Road, Pune 411045, Maharashtra" style="width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit;">
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                  <div class="field">
+                    <label>Contact Number</label>
+                    <input type="text" value="+91 98765 43210" style="width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit;">
+                  </div>
+                  <div class="field">
+                    <label>Admin Email</label>
+                    <input type="email" value="admin@stackly.in" style="width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit;">
+                  </div>
+                </div>
+                <div class="field">
+                  <label>GST / Tax Identification Number</label>
+                  <input type="text" value="27ABCDE1234F1Z5" style="width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit;">
+                </div>
+              </div>
+            </div>
+
+            <!-- Working Hours -->
+            <div class="panel">
+              <h3 style="margin-bottom:16px;">Clinic Operating Hours</h3>
+              <div style="display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--line);">
+                  <span style="font-weight:600;">Monday – Friday</span>
+                  <div style="display:flex; gap:8px;">
+                    <input type="time" value="09:00" style="padding:6px 10px; border:1.5px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font-family:inherit;">
+                    <span style="align-self:center;">to</span>
+                    <input type="time" value="19:00" style="padding:6px 10px; border:1.5px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font-family:inherit;">
+                  </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--line);">
+                  <span style="font-weight:600;">Saturday</span>
+                  <div style="display:flex; gap:8px;">
+                    <input type="time" value="10:00" style="padding:6px 10px; border:1.5px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font-family:inherit;">
+                    <span style="align-self:center;">to</span>
+                    <input type="time" value="15:00" style="padding:6px 10px; border:1.5px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font-family:inherit;">
+                  </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0;">
+                  <span style="font-weight:600;">Sunday</span>
+                  <span class="badge done">Closed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <!-- Notification Preferences -->
+            <div class="panel">
+              <h3 style="margin-bottom:16px;">Notification Preferences</h3>
+              <div style="display:flex; flex-direction:column; gap:14px; font-size:0.9rem;">
+                <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;">
+                  <div>
+                    <div style="font-weight:600;">Appointment Reminders</div>
+                    <div style="font-size:0.8rem; color:var(--ink-soft);">SMS + Email 24hrs before visit</div>
+                  </div>
+                  <input type="checkbox" checked style="width:18px; height:18px; cursor:pointer; accent-color:var(--coral);">
+                </label>
+                <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; padding-top:12px; border-top:1px solid var(--line);">
+                  <div>
+                    <div style="font-weight:600;">Invoice Payment Alerts</div>
+                    <div style="font-size:0.8rem; color:var(--ink-soft);">Notify admin on payment receipt</div>
+                  </div>
+                  <input type="checkbox" checked style="width:18px; height:18px; cursor:pointer; accent-color:var(--coral);">
+                </label>
+                <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; padding-top:12px; border-top:1px solid var(--line);">
+                  <div>
+                    <div style="font-weight:600;">Staff Shift Alerts</div>
+                    <div style="font-size:0.8rem; color:var(--ink-soft);">Notify staff 1hr before their shift</div>
+                  </div>
+                  <input type="checkbox" checked style="width:18px; height:18px; cursor:pointer; accent-color:var(--coral);">
+                </label>
+                <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; padding-top:12px; border-top:1px solid var(--line);">
+                  <div>
+                    <div style="font-weight:600;">Weekly Report Digest</div>
+                    <div style="font-size:0.8rem; color:var(--ink-soft);">Auto-email summary every Monday</div>
+                  </div>
+                  <input type="checkbox" style="width:18px; height:18px; cursor:pointer; accent-color:var(--coral);">
+                </label>
+              </div>
+            </div>
+
+            <!-- Integrations -->
+            <div class="panel">
+              <h3 style="margin-bottom:16px;">Active Integrations</h3>
+              <div style="display:flex; flex-direction:column; gap:12px; font-size:0.88rem;">
+                <div class="appt-row">
+                  <div style="width:36px; height:36px; border-radius:8px; background:#E8F5E9; display:flex; align-items:center; justify-content:center; font-weight:700; color:#2E7D32; font-size:0.8rem; flex-shrink:0;">Rp</div>
+                  <div class="appt-info"><div class="t">Razorpay Payments</div><div class="s">Connected · UPI, Cards, Netbanking</div></div>
+                  <span class="badge paid">Live</span>
+                </div>
+                <div class="appt-row">
+                  <div style="width:36px; height:36px; border-radius:8px; background:#E3F2FD; display:flex; align-items:center; justify-content:center; font-weight:700; color:#1565C0; font-size:0.8rem; flex-shrink:0;">GC</div>
+                  <div class="appt-info"><div class="t">Google Calendar Sync</div><div class="s">Syncing appointments to staff calendars</div></div>
+                  <span class="badge paid">Live</span>
+                </div>
+                <div class="appt-row">
+                  <div style="width:36px; height:36px; border-radius:8px; background:#FFF3E0; display:flex; align-items:center; justify-content:center; font-weight:700; color:#E65100; font-size:0.8rem; flex-shrink:0;">WA</div>
+                  <div class="appt-info"><div class="t">WhatsApp Notifications</div><div class="s">Not connected · Click to configure</div></div>
+                  <span class="badge done" style="cursor:pointer;" onclick="window.location.href='404.html'">Connect</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ================== MODALS SECTION ================== -->
+
+<!-- Panoramic X-Ray Viewer Modal -->
+<div class="custom-modal-backdrop" id="modal-view-xray">
+  <div class="custom-modal-content" style="max-width: 700px;">
+    <button class="modal-close-btn" onclick="closeCustomModal()">&times;</button>
+    <h3 style="font-family:'Fraunces', serif; margin-bottom:12px;">Panoramic Dental Scan (Sep 10, 2026)</h3>
+    <p style="color:var(--ink-soft); font-size:0.85rem; margin-bottom:20px;">Patient Ref: Priya Sharma (#PT-092) | Operator: Dr. M. Smith</p>
+    <div style="background: #000; border-radius:12px; overflow:hidden; border:2px solid var(--line); margin-bottom: 20px;">
+      <img src="assets/panoramic_dental_xray.webp" alt="Panoramic Dental Scan" style="width:100%; display:block; filter: contrast(1.15);">
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:0.8rem; color:var(--ink-soft);">Diagnostic Tag: Stable alignment, slight molar crowding watch.</span>
+      <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">Download High-Res</button>
+    </div>
+  </div>
+</div>
+
+<!-- Medical History Update Modal -->
+<div class="custom-modal-backdrop" id="modal-med-history">
+  <div class="custom-modal-content">
+    <button class="modal-close-btn" onclick="closeCustomModal()">&times;</button>
+    <h3 style="font-family:'Fraunces', serif; margin-bottom:12px;">Update Medical Intake Records</h3>
+    <p style="color:var(--ink-soft); font-size:0.85rem; margin-bottom:20px;">Please check all conditions that currently apply to you to ensure clinical safety.</p>
+    <form onsubmit="return handleMedicalSave(event)">
+      <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;">
+        <label style="display:flex; align-items:center; gap:10px; font-size:0.9rem; cursor:pointer;">
+          <input type="checkbox" id="hist-cardiac"> Cardiac Hypertension/Heart Condition
+        </label>
+        <label style="display:flex; align-items:center; gap:10px; font-size:0.9rem; cursor:pointer;">
+          <input type="checkbox" id="hist-diabetes"> Diabetes / High Blood Sugar
+        </label>
+        <label style="display:flex; align-items:center; gap:10px; font-size:0.9rem; cursor:pointer;">
+          <input type="checkbox" id="hist-penicillin" checked> Allergenic reaction to Penicillin antibiotic
+        </label>
+        <label style="display:flex; align-items:center; gap:10px; font-size:0.9rem; cursor:pointer;">
+          <input type="checkbox" id="hist-bleeding"> Bleeding disorders or taking blood thinners
+        </label>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-ghost" onclick="closeCustomModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save intake form</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Pay Bills Modal -->
+<div class="custom-modal-backdrop" id="modal-pay-bills">
+  <div class="custom-modal-content">
+    <button class="modal-close-btn" onclick="closeCustomModal()">&times;</button>
+    <h3 style="font-family:'Fraunces', serif; margin-bottom:12px;">Clinic Invoices & Payments</h3>
+    <p style="color:var(--ink-soft); font-size:0.85rem; margin-bottom:20px;">Select your billing transaction below to process payment.</p>
+    
+    <div style="background:var(--porcelain-dim); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+        <span style="font-size:0.9rem; color:var(--ink-soft);">Invoice #INV-8420 (Fluoride & Hygiene)</span>
+        <span style="font-weight:700; font-size:0.9rem;">₹1,200.00</span>
+      </div>
+      <div style="border-top:1px dashed var(--line); margin:12px 0;"></div>
+      <div style="display:flex; justify-content:space-between;">
+        <span style="font-weight:700; font-size:0.95rem;">Outstanding Total</span>
+        <span style="font-weight:800; font-size:1.1rem; color:var(--coral);" id="modal-pay-total">₹1,200.00</span>
+      </div>
+    </div>
+    
+    <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:24px;">
+      <button class="btn btn-primary" onclick="processInvoicePayment()" style="justify-content:center;">Pay via UPI (GPay/PhonePe)</button>
+      <button class="btn btn-ghost" onclick="processInvoicePayment()" style="justify-content:center;">Pay via Visa/Mastercard Card</button>
+    </div>
+    <span style="font-size:0.75rem; color:var(--ink-soft); text-align:center; display:block;">Secure clinical billing powered by Razorpay.</span>
+  </div>
+</div>
+
+<!-- Message Clinic Modal -->
+<div class="custom-modal-backdrop" id="modal-msg-clinic">
+  <div class="custom-modal-content">
+    <button class="modal-close-btn" onclick="closeCustomModal()">&times;</button>
+    <h3 style="font-family:'Fraunces', serif; margin-bottom:6px;">Message Clinic Desk</h3>
+    <p style="color:var(--ink-soft); font-size:0.85rem; margin-bottom:16px;">Direct secure messaging channel with receptionist and staff.</p>
+    
+    <div style="background: var(--porcelain-dim); border: 1px solid var(--line); border-radius: 12px; height: 200px; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;" id="clinic-chat-box">
+      <div style="align-self: flex-start; background: var(--surface); border: 1px solid var(--line); padding: 8px 12px; border-radius: 12px; max-width: 80%; font-size: 0.85rem;">
+        <span style="font-weight:700; color:var(--sea); display:block; margin-bottom:2px; font-size:0.75rem;">Clinic Frontdesk</span>
+        Hi Priya, how can we assist you today? Let us know if you need slot adjustments!
+      </div>
+    </div>
+    
+    <form onsubmit="return sendMessageToChat(event)" style="display:flex; gap:10px; margin-top:16px;">
+      <input type="text" id="chat-input-text" placeholder="Type secure message..." required style="flex:1; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font-family:inherit;">
+      <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+  </div>
+</div>
+
+<!-- Dentist Clinical Session Modal -->
+<div class="custom-modal-backdrop" id="modal-dentist-session">
+  <div class="custom-modal-content">
+    <button class="modal-close-btn" onclick="closeCustomModal()">&times;</button>
+    <h3 style="font-family:'Fraunces', serif; margin-bottom:12px;">Active Patient Consultation</h3>
+    
+    <div style="background:var(--porcelain-dim); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:20px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:0.88rem;">
+        <div>
+          <span style="color:var(--ink-soft); display:block;">Patient Name:</span>
+          <strong id="session-patient-name">Michael Chang</strong>
+        </div>
+        <div>
+          <span style="color:var(--ink-soft); display:block;">Target Procedure:</span>
+          <strong id="session-procedure">Root Canal Prep</strong>
+        </div>
+      </div>
+      <div style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); font-size:0.88rem;">
+        <span style="color:var(--ink-soft); display:block;">Clinical Alert/Warning:</span>
+        <strong style="color:#EF4444;" id="session-alert">Allergy: Penicillin</strong>
+      </div>
+    </div>
+    
+    <div class="field" style="margin-bottom:20px;">
+      <label for="session-clinical-notes">Session Dental Notes</label>
+      <textarea id="session-clinical-notes" placeholder="Enter diagnostic observations, cavities detected, or prescription notes..." rows="3" style="width:100%; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font-family:inherit;"></textarea>
+    </div>
+    
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button class="btn btn-ghost" onclick="closeCustomModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveClinicSession()">Finalize & Bill Session</button>
+    </div>
+  </div>
+</div>
+
+<!-- Enroll Patient Modal -->
+<div class="custom-modal-backdrop" id="modal-add-patient">
+  <div class="custom-modal-content">
+    <button class="modal-close-btn" onclick="closeCustomModal()">&times;</button>
+    <h3 style="font-family:'Fraunces', serif; margin-bottom:16px;">Enroll New Patient</h3>
+    <form onsubmit="return handleEnrollPatient(event)">
+      <div class="field" style="margin-bottom:12px;">
+        <label for="enroll-name">Full Patient Name</label>
+        <input type="text" id="enroll-name" required placeholder="e.g. Anita Patel" style="width:100%; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font-family:inherit;">
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label for="enroll-procedure">Assigned Initial Treatment</label>
+        <select id="enroll-procedure" style="width:100%; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font-family:inherit;">
+          <option>Consultation & Scan</option>
+          <option>Scaling & Cleaning</option>
+          <option>Fluoride Treatment</option>
+          <option>Whitening Consultation</option>
+        </select>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+        <button type="button" class="btn btn-ghost" onclick="closeCustomModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Patient Record</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Financial Audit Modal -->
+<div class="custom-modal-backdrop" id="modal-financial-report">
+  <div class="custom-modal-content">
+    <button class="modal-close-btn" onclick="closeCustomModal()">&times;</button>
+    <h3 style="font-family:'Fraunces', serif; margin-bottom:12px;">Practice Financial Audit</h3>
+    <p style="color:var(--ink-soft); font-size:0.85rem; margin-bottom:16px;">Select statement parameters for reporting.</p>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
+      <div class="field">
+        <label>Fiscal Reporting Cycle</label>
+        <select style="width:100%; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font-family:inherit;">
+          <option>Q2 FY 2026 (April - June)</option>
+          <option>Q1 FY 2026 (Jan - March)</option>
+          <option>Full Year FY 2025</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Report Detailing</label>
+        <select style="width:100%; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font-family:inherit;">
+          <option>Detailed Ledger (Revenue & Tax Deducted)</option>
+          <option>Summary (High-Level Revenue Groups Only)</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button class="btn btn-ghost" onclick="closeCustomModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="closeCustomModal(); window.location.href='404.html'">Compile & Download</button>
+    </div>
+  </div>
+</div>
+
+<!-- Roster Shift Scheduler Modal -->
+<div class="custom-modal-backdrop" id="modal-roster-scheduler">
+  <div class="custom-modal-content" style="max-width:680px;">
+    <button class="modal-close-btn" onclick="closeCustomModal()">&times;</button>
+    <h3 style="font-family:'Fraunces', serif; margin-bottom:6px;">Roster &amp; Shift Scheduler</h3>
+    <p style="color:var(--ink-soft); font-size:0.85rem; margin-bottom:20px;">Manage staff shifts and assign doctors to time slots for the upcoming week.</p>
+
+    <div style="overflow-x:auto; margin-bottom:20px;">
+      <table class="data-table" id="roster-table">
+        <thead>
+          <tr>
+            <th>Staff Member</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="roster-row-emily">
+            <td><strong>Dr. Emily Chen</strong></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option>Morning</option><option>Afternoon</option><option selected>Full Day</option><option>Off</option></select></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option selected>Morning</option><option>Afternoon</option><option>Full Day</option><option>Off</option></select></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option>Morning</option><option selected>Afternoon</option><option>Full Day</option><option>Off</option></select></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option>Morning</option><option>Afternoon</option><option>Full Day</option><option selected>Off</option></select></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option selected>Morning</option><option>Afternoon</option><option>Full Day</option><option>Off</option></select></td>
+            <td><span class="badge paid" style="font-size:0.72rem;">ON SHIFT</span></td>
+          </tr>
+          <tr id="roster-row-vinay">
+            <td><strong>Dr. Vinay Verma</strong></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option>Morning</option><option selected>Afternoon</option><option>Full Day</option><option>Off</option></select></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option>Morning</option><option>Afternoon</option><option selected>Full Day</option><option>Off</option></select></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option selected>Morning</option><option>Afternoon</option><option>Full Day</option><option>Off</option></select></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option>Morning</option><option selected>Afternoon</option><option>Full Day</option><option>Off</option></select></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option>Morning</option><option>Afternoon</option><option>Full Day</option><option selected>Off</option></select></td>
+            <td><span class="badge paid" style="font-size:0.72rem;">ON SHIFT</span></td>
+          </tr>
+          <tr id="roster-row-michael">
+            <td><strong>Dr. Michael Smith</strong></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option>Morning</option><option>Afternoon</option><option>Full Day</option><option selected>Off</option></select></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option>Morning</option><option>Afternoon</option><option>Full Day</option><option selected>Off</option></select></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option selected>Morning</option><option>Afternoon</option><option>Full Day</option><option>Off</option></select></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option>Morning</option><option selected>Afternoon</option><option>Full Day</option><option>Off</option></select></td>
+            <td><select class="roster-slot" style="border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--surface); color:var(--ink); font-size:0.82rem;"><option selected>Morning</option><option>Afternoon</option><option>Full Day</option><option>Off</option></select></td>
+            <td><span class="badge done" style="font-size:0.72rem;">STANDBY</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="background:var(--porcelain-dim); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-bottom:20px; font-size:0.85rem;">
+      <strong>Add Emergency On-Call Staff</strong>
+      <div style="display:flex; gap:10px; margin-top:10px;">
+        <input type="text" id="roster-new-staff" placeholder="Staff name..." style="flex:1; padding:10px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit; font-size:0.85rem;">
+        <select id="roster-new-day" style="padding:10px; border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit; font-size:0.85rem;">
+          <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option>
+        </select>
+        <button class="btn btn-primary" style="padding:0 16px;" onclick="window.location.href='404.html'">Add</button>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button class="btn btn-ghost" onclick="window.location.href='404.html'">Discard Changes</button>
+      <button class="btn btn-primary" onclick="window.location.href='404.html'">Publish Roster</button>
+    </div>
+  </div>
+</div>
+
+<!-- Configure Fee Schedule Modal -->
+<div class="custom-modal-backdrop" id="modal-fee-schedule">
+  <div class="custom-modal-content" style="max-width:620px;">
+    <button class="modal-close-btn" onclick="closeCustomModal()">&times;</button>
+    <h3 style="font-family:'Fraunces', serif; margin-bottom:6px;">Configure Fee Schedule</h3>
+    <p style="color:var(--ink-soft); font-size:0.85rem; margin-bottom:20px;">Set or update treatment pricing and insurance billing codes for clinic services.</p>
+
+    <div style="overflow-x:auto; margin-bottom:20px;">
+      <table class="data-table" id="fee-table">
+        <thead>
+          <tr>
+            <th>Treatment / Service</th>
+            <th>ICD/CPT Code</th>
+            <th>Std. Fee (₹)</th>
+            <th>Insurance Rate (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="fee-table-body">
+          <tr>
+            <td>Routine Checkup &amp; Scaling</td>
+            <td><input type="text" value="D0120" class="fee-code-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-size:0.82rem;"></td>
+            <td><input type="number" value="1200" class="fee-std-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-size:0.82rem;"></td>
+            <td><input type="number" value="900" class="fee-ins-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-size:0.82rem;"></td>
+          </tr>
+          <tr>
+            <td>Fluoride Treatment</td>
+            <td><input type="text" value="D1208" class="fee-code-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-size:0.82rem;"></td>
+            <td><input type="number" value="800" class="fee-std-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-size:0.82rem;"></td>
+            <td><input type="number" value="600" class="fee-ins-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-size:0.82rem;"></td>
+          </tr>
+          <tr>
+            <td>Root Canal (Single)</td>
+            <td><input type="text" value="D3310" class="fee-code-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-size:0.82rem;"></td>
+            <td><input type="number" value="8500" class="fee-std-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-size:0.82rem;"></td>
+            <td><input type="number" value="6200" class="fee-ins-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-size:0.82rem;"></td>
+          </tr>
+          <tr>
+            <td>Dental Implant (Single Unit)</td>
+            <td><input type="text" value="D6010" class="fee-code-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-size:0.82rem;"></td>
+            <td><input type="number" value="35000" class="fee-std-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-size:0.82rem;"></td>
+            <td><input type="number" value="28000" class="fee-ins-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-size:0.82rem;"></td>
+          </tr>
+          <tr>
+            <td>Teeth Whitening (In-Clinic)</td>
+            <td><input type="text" value="D9972" class="fee-code-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-size:0.82rem;"></td>
+            <td><input type="number" value="5000" class="fee-std-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); font-size:0.82rem;"></td>
+            <td><input type="number" value="—" disabled class="fee-ins-input" style="width:80px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--porcelain-dim); color:var(--ink-soft); font-size:0.82rem;"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="background:var(--porcelain-dim); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-bottom:20px; font-size:0.85rem;">
+      <strong>Add New Service</strong>
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:8px; margin-top:10px;">
+        <input type="text" id="fee-new-service" placeholder="Service name" style="padding:8px 10px; border:1.5px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font-family:inherit; font-size:0.82rem;">
+        <input type="text" id="fee-new-code" placeholder="Code" style="padding:8px 10px; border:1.5px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font-family:inherit; font-size:0.82rem;">
+        <input type="number" id="fee-new-std" placeholder="Std. ₹" style="padding:8px 10px; border:1.5px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font-family:inherit; font-size:0.82rem;">
+        <button class="btn btn-primary" style="padding:0;" onclick="window.location.href='404.html'">+ Add</button>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button class="btn btn-ghost" onclick="window.location.href='404.html'">Cancel</button>
+      <button class="btn btn-primary" onclick="window.location.href='404.html'">Save Fee Schedule</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dynamic Invoice Details Modal -->
+<div class="custom-modal-backdrop" id="modal-invoice-details">
+  <div class="custom-modal-content">
+    <button class="modal-close-btn" onclick="closeCustomModal()">&times;</button>
+    <h3 style="font-family:'Fraunces', serif; margin-bottom:4px;" id="inv-modal-title">Invoice details</h3>
+    <p style="color:var(--ink-soft); font-size:0.82rem; margin-bottom:16px;" id="inv-modal-date">Date: </p>
+    
+    <div style="background:var(--porcelain-dim); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:20px; font-size:0.9rem;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+        <span>Routine Dental checkup scan fees</span>
+        <span>₹1,500.00</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-bottom:8px; color:var(--ink-soft); font-size:0.8rem;">
+        <span>Taxes & Clinic Surcharges</span>
+        <span>₹0.00</span>
+      </div>
+      <div style="border-top:1px dashed var(--line); margin:12px 0;"></div>
+      <div style="display:flex; justify-content:space-between;">
+        <span style="font-weight:700;">Grand settled total</span>
+        <span style="font-weight:800;" id="inv-modal-price">₹1,500.00</span>
+      </div>
+    </div>
+    
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="badge paid" id="inv-modal-status">Paid</span>
+      <button class="btn btn-ghost btn-sm" onclick="window.location.href='404.html'">Print Statement</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  // Handle page initialization checks
+  document.addEventListener('DOMContentLoaded', () => {
+    // Check if role is cached
+    const currentRole = sessionStorage.getItem('logged_in_role') || 'patient';
+    const roleSelect = document.getElementById('role-select');
+    if (roleSelect) {
+      roleSelect.value = currentRole;
+    }
+    
+    // Safety check - force update ui role
+    if (typeof changeRole === 'function') {
+      changeRole(currentRole);
+    }
+  });
+</script>
+
+</body>
+</html>

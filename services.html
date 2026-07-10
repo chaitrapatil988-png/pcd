@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cusp Dental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <div class="topbar glass-nav">
+    <div class="logo">
+      <a href="index.html" style="text-decoration:none; display:flex; align-items:center;">
+        <img src="assets/stackly_logo.webp" alt="Stackly Logo" style="height: 120px; width: auto; object-fit: contain;">
+      </a>
+</div>
+    <div class="nav-links">
+      <a class="navlink" href="index.html#home">Home</a>
+      <a class="navlink" href="about.html">About</a>
+      <a class="navlink" href="services.html">Services</a>
+      <a class="navlink" href="pricing.html">Pricing</a>
+            <a class="navlink" href="contact.html">Contact</a>
+      <div class="mobile-only-btns">
+        <a class="btn btn-ghost" href="login.html">Log In</a>
+        <a class="btn btn-primary" href="signup.html">Create Account</a>
+      </div>
+    </div>
+    <div class="auth-btns" style="display:flex; gap:12px;">
+      <button class="btn btn-ghost" onclick="window.location.href='login.html'">Log In</button>
+      <button class="btn btn-primary" onclick="window.location.href='signup.html'">Create Account</button>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+  </div>
+  <div class="mobile-overlay" onclick="toggleMobileMenu()"></div>
+
+<!-- Split Hero Banner -->
+<section class="section-hero" style="background: var(--surface);">
+  <div class="split-hero-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1250px; margin: 0 auto; align-items: center;">
+    
+    <!-- Text Side -->
+    <div>
+      <span class="kicker">Our Services</span>
+      <h1 style="font-family: 'Fraunces', serif; font-size: 4rem; color: var(--ink); margin-bottom: 24px; line-height: 1.1;">Comprehensive Care</h1>
+      <p style="font-size: 1.25rem; color: var(--ink-soft); line-height: 1.6; max-width: 600px; margin-bottom: 24px;">
+        From routine cleanings to advanced restorative procedures, we offer a full spectrum of premium dental services under one roof at Stackly.
+      </p>
+      <p style="font-size: 1.25rem; color: var(--ink-soft); line-height: 1.6; max-width: 600px;">
+        Whether you're looking for a subtle cosmetic enhancement with custom porcelain veneers, or require complex implant surgery, our dedicated specialists utilize minimally invasive techniques. Your journey to a perfect smile is entirely personalized, safe, and surprisingly relaxing.
+      </p>
+    </div>
+    
+    <!-- Image Side -->
+    <div class="split-hero-img" style="height: 500px; border-radius: 32px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.1);">
+      <img src="assets/services_hero.webp" alt="Premium Clinic" style="width: 100%; height: 100%; object-fit: cover;">
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-md reveal">
+    <div style="text-align: center; margin-bottom: 48px;">
+      <span class="kicker">Core Treatments</span>
+      <h2 style="font-size: 2.5rem; margin-bottom: 16px;">Everything your smile needs.</h2>
+    </div>
+    <div class="chart-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px; max-width: 1250px; margin: 0 auto;">
+      <div class="service-img-card reveal card-hover-fx">
+        <img src="assets/srv_general.webp" alt="Cleanings & checkups">
+        <div class="service-img-card-content">
+          <h3>Cleanings & checkups</h3>
+          <p>Routine exams, scaling and polishing, twice a year, with digital X-rays included.</p>
+        </div>
+      </div>
+      <div class="service-img-card reveal reveal-delay-1 card-hover-fx">
+        <img src="assets/srv_cosmetic.webp" alt="Whitening & cosmetic">
+        <div class="service-img-card-content">
+          <h3>Whitening & cosmetic</h3>
+          <p>In-chair whitening, veneers and bonding for a smile you're not shy about.</p>
+        </div>
+      </div>
+      <div class="service-img-card reveal reveal-delay-2 card-hover-fx">
+        <img src="assets/srv_implant.webp" alt="Implants & crowns">
+        <div class="service-img-card-content">
+          <h3>Implants & crowns</h3>
+          <p>Single-visit crowns and full implant planning, done with 3D imaging.</p>
+        </div>
+      </div>
+      <div class="service-img-card reveal reveal-delay-3 card-hover-fx">
+        <img src="assets/hero_clinic.webp" alt="Emergency care">
+        <div class="service-img-card-content">
+          <h3>Emergency care</h3>
+          <p>Same-day slots held every day for chipped teeth, pain and swelling.</p>
+        </div>
+      </div>
+      <div class="service-img-card reveal reveal-delay-4 card-hover-fx">
+        <img src="assets/panoramic_dental_xray.webp" alt="Root Canal Treatment">
+        <div class="service-img-card-content">
+          <h3>Root Canal Treatment</h3>
+          <p>Pain-free rotary root canals completed in a single session with high precision.</p>
+        </div>
+      </div>
+      <div class="service-img-card reveal reveal-delay-5 card-hover-fx">
+        <img src="assets/gallery_side_2.webp" alt="Clear Aligners">
+        <div class="service-img-card-content">
+          <h3>Clear Aligners</h3>
+          <p>Invisalign treatment to straighten teeth comfortably without visible metal braces.</p>
+        </div>
+      </div>
+    </div>
+</section>
+
+<!-- Specialized Centers (Combined 3-in-1 Line) -->
+<section class="section alt reveal">
+  <div class="section-head center">
+    <span class="kicker">Specialized Centers</span>
+    <h2>Expert Care, Elevated.</h2>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px; max-width: 1250px; margin: 0 auto; align-items: stretch;">
+    
+    <!-- Advanced Tech -->
+    <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;" class="card-hover-fx reveal">
+      <div style="height: 220px; width: 100%;"><img src="assets/gallery_main.webp" style="width: 100%; height: 100%; object-fit: cover;"></div>
+      <div style="padding: 24px; flex-grow: 1;">
+        <h3 style="font-family: 'Fraunces', serif; font-size: 1.6rem; color: var(--sea); margin-bottom: 16px;">Advanced Technology</h3>
+        <p style="color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 12px; line-height: 1.6;"><strong>No messy impressions.</strong> We use 3D scanners instead of putty, making it perfectly accurate and comfortable.</p>
+        <p style="color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 12px; line-height: 1.6;"><strong>Guided Implants.</strong> CBCT allows digital planning before we begin.</p>
+        <p style="color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6;"><strong>Laser Dentistry.</strong> Pain-free gum treatments without scalpels.</p>
+      </div>
+    </div>
+
+    <!-- Pediatric Care -->
+    <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;" class="card-hover-fx reveal reveal-delay-1">
+      <div style="height: 220px; width: 100%;"><img src="assets/service_pediatric.webp" style="width: 100%; height: 100%; object-fit: cover;"></div>
+      <div style="padding: 24px; flex-grow: 1;">
+        <h3 style="font-family: 'Fraunces', serif; font-size: 1.6rem; color: var(--sea); margin-bottom: 16px;">Pediatric Care</h3>
+        <p style="color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 16px; line-height: 1.6;"><strong>Fear-Free Environment.</strong> Our pediatric wing is designed specifically to eliminate dental anxiety, making early visits fun and educational.</p>
+        <ul style="list-style: none; padding: 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6;">
+          <li style="margin-bottom: 8px;">✓ Sealants &amp; Fluoride Treatments</li>
+          <li style="margin-bottom: 8px;">✓ Painless Cavity Fillings</li>
+          <li style="margin-bottom: 8px;">✓ Early Orthodontic Screening</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Cosmetic Transformations -->
+    <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;" class="card-hover-fx reveal reveal-delay-2">
+      <div style="height: 220px; width: 100%;"><img src="assets/service_cosmetic_smile.webp" style="width: 100%; height: 100%; object-fit: cover;"></div>
+      <div style="padding: 24px; flex-grow: 1;">
+        <h3 style="font-family: 'Fraunces', serif; font-size: 1.6rem; color: var(--sea); margin-bottom: 16px;">Cosmetic Transformations</h3>
+        <p style="color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 16px; line-height: 1.6;"><strong>Complete Smile Design.</strong> We map out your perfect smile before touching a single tooth, crafting results that look incredibly natural.</p>
+        <ul style="list-style: none; padding: 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6;">
+          <li style="margin-bottom: 8px;">✓ Porcelain Veneers &amp; Lumineers</li>
+          <li style="margin-bottom: 8px;">✓ Professional Laser Whitening</li>
+          <li style="margin-bottom: 8px;">✓ Gum Recontouring</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- First Visit Guide -->
+<section class="section alt reveal">
+  <div class="section-head center">
+    <span class="kicker">Patient Guide</span>
+    <h2>What to expect during your first visit.</h2>
+  </div>
+  <div class="steps-row">
+    <div class="step-card card-hover-fx">
+      <div class="step-num">A</div>
+      <h3>Digital Scan & Intake</h3>
+      <p>We take a high-resolution 3D scan of your mouth. No paperwork: you input your medical history on an iPad.</p>
+    </div>
+    <div class="step-card card-hover-fx reveal-delay-1">
+      <div class="step-num">B</div>
+      <h3>Co-Diagnosis</h3>
+      <p>The dentist walks you through your scan on a ceiling-mounted screen. You see exactly what is happening in your mouth.</p>
+    </div>
+    <div class="step-card card-hover-fx reveal-delay-2">
+      <div class="step-num">C</div>
+      <h3>Custom Plan & Care</h3>
+      <p>We offer a transparent price quote for any required work. Our hygienists execute standard cleaning on the spot.</p>
+    </div>
+  </div>
+</section>
+<!-- Membership Promo Banner -->
+<section class="section reveal" style="padding: 60px 4vw; background: linear-gradient(135deg, var(--sea), var(--sea-deep)); color: #fff; margin-top: 40px;">
+  <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px;">
+    <div style="flex: 1 1 min(100%, 400px);">
+      <h2 style="font-size: 2.5rem; margin-bottom: 16px; color: #fff;">Dental care without the anxiety of cost.</h2>
+      <p style="font-size: 1.1rem; line-height: 1.6; color: rgba(255,255,255,0.9); margin-bottom: 0;">
+        Join the Stackly Smiles Membership for just /mo. Get two free comprehensive cleanings a year, free emergency exams, and up to 25% off all specialized cosmetic and restorative treatments.
+      </p>
+    </div>
+    <div>
+      <button class="btn btn-primary" onclick="window.location.href='404.html'" style="background: #fff; color: var(--sea-deep); padding: 16px 32px; font-size: 1.1rem; border: none; font-weight: 800; border-radius: 12px; cursor: pointer;">Explore Membership Plans</button>
+    </div>
+  </div>
+</section>
+
+<!-- Service FAQ -->
+<section class="section alt reveal">
+  <div class="section-head center">
+    <span class="kicker">Service FAQ</span>
+    <h2>Common questions about our procedures.</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Does laser teeth whitening cause sensitivity?</summary>
+      <p>Our advanced soft-tissue laser whitening is specifically calibrated to minimize thermal impact on the tooth nerve. Most patients report zero to very mild sensitivity that fades within 24 hours.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How long does a dental implant procedure take?</summary>
+      <p>Thanks to our 3D CBCT scanning and guided surgery, the actual placement of an implant takes less than 30 minutes. However, the implant requires 3-4 months to fuse perfectly with your jawbone before the permanent crown is attached.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Are pediatric treatments covered by insurance?</summary>
+      <p>Yes! We accept all major insurances, and pediatric preventive care (like sealants, fluoride, and cleanings) is almost always 100% covered. We also offer affordable cashless payment plans.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What happens if I have a dental emergency after hours?</summary>
+      <p>We hold dedicated emergency slots every single day. If you have severe pain, swelling, or a chipped tooth after hours, log into your patient dashboard to instantly lock in the very first slot for the next morning.</p>
+    </details>
+  </div>
+</section>
+<footer>
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom:12px;">
+            <a href="index.html" style="text-decoration:none; display:flex; align-items:center;">
+              <img src="assets/stackly_logo.webp" alt="Stackly Logo">
+            </a>
+          </div>
+          <p style="color:var(--ink-soft);font-size:0.88rem;max-width:32ch;line-height:1.55;">Neighborhood dental care with real-time booking and no waiting-room forms.</p>
+          <div class="social-links" style="display: flex; gap: 16px; margin-top: 24px;">
+            <a href="404.html" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="404.html" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="404.html" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg></a>
+            <a href="404.html" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+            <a href="404.html" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="login.html">Patient Login</a></li>
+            <li><a href="404.html">FAQ & Help Center</a></li>
+            <li><a href="404.html">Billing & Insurance</a></li>
+            <li><a href="404.html">Emergency Care</a></li>
+            <li><a href="404.html">Telehealth Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact & Subscribe</h4>
+          <p style="color:var(--ink-soft); font-size:0.9rem; line-height:1.6; margin-bottom:16px;">
+            hello@stackly.com<br>
+            +91 98765 43210
+          </p>
+          <form style="display:flex; flex-direction:column; gap:10px;" onsubmit="return handleNewsletter(event)">
+            <input type="email" placeholder="Email address" required style="width:100%; height:44px; padding:0 14px; border-radius:8px; border:1px solid rgba(15,23,42,0.15); font-family:inherit; font-size:0.9rem; background:var(--porcelain); outline:none; box-sizing:border-box;">
+            <button type="submit" style="width:100%; height:44px; padding:0 18px; border-radius:8px; background:var(--coral); color:#fff; border:none; font-weight:700; cursor:pointer; box-sizing:border-box; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span style="color:var(--ink-soft);">© 2026 Stackly Dental</span>
+        <div style="display:flex; gap:16px; flex-wrap:wrap;">
+          <a href="404.html" style="color:var(--ink-soft); text-decoration:none; transition:color 0.2s ease;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'">Privacy Policy</a>
+          <a href="404.html" style="color:var(--ink-soft); text-decoration:none; transition:color 0.2s ease;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'">Terms of Use</a>
+          <a href="404.html" style="color:var(--ink-soft); text-decoration:none; transition:color 0.2s ease;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'">Accessibility</a>
+        </div>
+      </div>
+    </footer>
+
+  <!-- Interactive Booking Modal -->
+  <div class="modal-overlay" id="booking-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h3 style="color:var(--ink);">Confirm your slot</h3>
+      <p>You are about to reserve the <strong id="modal-time-display" style="color:var(--ink);"></strong> slot for a general checkup at our Koramangala clinic.</p>
+      
+      <div class="field" style="text-align:left; margin-bottom: 20px;">
+        <label for="quick-phone" style="color:var(--ink);">Your Phone Number</label>
+        <input type="tel" id="quick-phone" placeholder="98765 43210" style="width:100%; padding:12px 16px; border-radius:8px; border:1px solid var(--line); margin-top:8px; font-family:inherit;" required>
+      </div>
+      
+      <button class="btn btn-primary btn-block" onclick="confirmBooking()">Confirm Booking</button>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

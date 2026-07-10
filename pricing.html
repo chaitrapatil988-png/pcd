@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cusp Dental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <div class="topbar glass-nav">
+    <div class="logo">
+      <a href="index.html" style="text-decoration:none; display:flex; align-items:center;">
+        <img src="assets/stackly_logo.webp" alt="Stackly Logo" style="height: 120px; width: auto; object-fit: contain;">
+      </a>
+</div>
+    <div class="nav-links">
+      <a class="navlink" href="index.html#home">Home</a>
+      <a class="navlink" href="about.html">About</a>
+      <a class="navlink" href="services.html">Services</a>
+      <a class="navlink" href="pricing.html">Pricing</a>
+            <a class="navlink" href="contact.html">Contact</a>
+      <div class="mobile-only-btns">
+        <a class="btn btn-ghost" href="login.html">Log In</a>
+        <a class="btn btn-primary" href="signup.html">Create Account</a>
+      </div>
+    </div>
+    <div class="auth-btns" style="display:flex; gap:12px;">
+      <button class="btn btn-ghost" onclick="window.location.href='login.html'">Log In</button>
+      <button class="btn btn-primary" onclick="window.location.href='signup.html'">Create Account</button>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+  </div>
+  <div class="mobile-overlay" onclick="toggleMobileMenu()"></div>
+
+<!-- Split Hero Banner -->
+<section class="section-hero" style="background: var(--surface);">
+  <div class="split-hero-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1250px; margin: 0 auto; align-items: center;">
+    
+    <!-- Text Side -->
+    <div>
+      <span class="kicker">Transparent Pricing</span>
+      <h1 style="font-family: 'Fraunces', serif; font-size: 4rem; color: var(--ink); margin-bottom: 24px; line-height: 1.1;">Premium Care, Clear Costs</h1>
+      <p style="font-size: 1.25rem; color: var(--ink-soft); line-height: 1.6; max-width: 600px; margin-bottom: 24px;">
+        We believe in absolute transparency. Explore our straightforward pricing options designed to give you peace of mind with zero hidden fees.
+      </p>
+      <p style="font-size: 1.25rem; color: var(--ink-soft); line-height: 1.6; max-width: 600px;">
+        Premium dental care is an investment in your confidence and overall health. That's why we provide clear, upfront quotes before any procedure begins. We also partner with major insurance networks and offer flexible, interest-free financing plans to ensure your dream smile is always within reach.
+      </p>
+    </div>
+    
+    <!-- Image Side -->
+    <div class="split-hero-img" style="height: 500px; border-radius: 32px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.1);">
+      <img src="assets/pricing_hero.webp" alt="Premium Clinic" style="width: 100%; height: 100%; object-fit: cover;">
+    </div>
+    
+  </div>
+</section>
+
+<section class="section reveal" style="padding-top: 20px;">
+  <div class="panel card-hover-fx" style="max-width: 1100px; margin: 0 auto; background: linear-gradient(135deg, rgba(217,119,6,0.08), rgba(14,165,233,0.08)); border: 1px solid rgba(15,23,42,0.08);">
+    <span class="kicker">Project focus</span>
+    <h3 style="font-family: 'Fraunces', serif; font-size: 1.7rem; margin: 8px 0 12px; color: var(--ink);">A modern dental care experience built around clarity and trust</h3>
+    <p style="color: var(--ink-soft); line-height: 1.7; max-width: 80ch;">This project brings together transparent pricing, digital care coordination, and a patient-friendly dashboard so clinics can present services clearly while helping patients understand every step of their treatment journey.</p>
+  </div>
+</section>
+
+<!-- Digital Billing Feature -->
+<section class="section reveal" style="background: var(--surface);">
+  <div class="split-hero-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1250px; margin: 0 auto; align-items: center;">
+    
+    <!-- Image Side -->
+    <div style="border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); position: relative;" class="card-hover-fx">
+      <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(15,23,42,0.8), transparent); z-index: 1;"></div>
+      <img src="assets/dashboard_mockup.webp" alt="Stackly Patient Dashboard" style="width: 100%; height: auto; object-fit: cover;">
+      <div style="position: absolute; bottom: 30px; left: 30px; z-index: 2;">
+        <span class="badge" style="background: rgba(16,185,129,0.2); color: #34D399; border: 1px solid rgba(52,211,153,0.3); padding: 8px 12px; border-radius: 20px; font-weight: bold;">Invoice Paid in Full</span>
+      </div>
+    </div>
+    
+    <!-- Text Side -->
+    <div>
+      <span class="kicker">Digital Care Coordination</span>
+      <h2 style="font-size: 2.5rem; margin-bottom: 24px; color: var(--ink);">Never guess your bill again.</h2>
+      <p style="font-size: 1.15rem; color: var(--ink-soft); line-height: 1.6; margin-bottom: 24px;">
+        As part of our commitment to transparency, every patient gets access to their own secure Stackly Dashboard. Before any treatment begins, a detailed cost breakdown is sent directly to your portal.
+      </p>
+      <ul style="list-style: none; padding: 0; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.8;">
+        <li style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--sea)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          Review and approve treatment quotes instantly.
+        </li>
+        <li style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--sea)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          Download PDF invoices for insurance claims.
+        </li>
+        <li style="display: flex; align-items: center; gap: 12px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--sea)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          Set up 0% EMI financing directly from the app.
+        </li>
+      </ul>
+      <button class="btn btn-primary" onclick="window.location.href='404.html'" style="margin-top: 32px;">View Dashboard Demo</button>
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-md reveal">
+    <div class="price-grid">
+      <div class="price-card reveal card-hover-fx">
+        <h3>Essential</h3>
+        <p class="desc">For patients who just need the basics covered.</p>
+        <div class="price">₹1,499<span>/visit</span></div>
+        <ul class="price-list">
+          <li>One cleaning &amp; checkup</li>
+          <li>Digital X-ray included</li>
+          <li>Online booking &amp; reminders</li>
+        </ul>
+        <button class="btn btn-ghost btn-block" onclick="window.location.href='404.html'">Get started</button>
+      </div>
+      <div class="price-card featured reveal reveal-delay-1 card-hover-fx">
+        <span class="price-badge">Most popular</span>
+        <h3>Family Plan</h3>
+        <p class="desc">Yearly coverage for up to 4 family members.</p>
+        <div class="price">₹8,999<span>/year</span></div>
+        <ul class="price-list">
+          <li>Two cleanings per member / year</li>
+          <li>Priority same-day emergency slots</li>
+          <li>15% off cosmetic &amp; surgical work</li>
+          <li>Shared family dashboard</li>
+        </ul>
+        <button class="btn btn-primary btn-block" onclick="window.location.href='404.html'">Get started</button>
+      </div>
+      <div class="price-card reveal reveal-delay-2 card-hover-fx">
+        <h3>Complete Care</h3>
+        <p class="desc">For implants, surgery and full smile makeovers.</p>
+        <div class="price">Custom<span> quote</span></div>
+        <ul class="price-list">
+          <li>Free consultation &amp; 3D scan</li>
+          <li>Dedicated treatment coordinator</li>
+          <li>Flexible payment plans</li>
+        </ul>
+        <button class="btn btn-ghost btn-block" onclick="window.location.href='404.html'">Talk to us</button>
+      </div>
+    </div>
+</section>
+
+<!-- Detailed Costs Table -->
+<section class="section alt reveal">
+  <div class="section-head center">
+    <span class="kicker">Price list</span>
+    <h2>Standard treatment costs.</h2>
+    <p style="margin-top:16px; color:var(--ink-soft); max-width:60ch; margin-left:auto; margin-right:auto;">To give you complete peace of mind, here are the average base prices for common dental treatments at Cusp clinic.</p>
+  </div>
+  
+  <div class="panel card-hover-fx" style="max-width: 800px; margin: 0 auto; overflow-x: auto;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Treatment Type</th>
+          <th>Description</th>
+          <th style="text-align: right;">Base Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Dental Scaling & Polish</strong></td>
+          <td>Ultrasonic scaling for plaque removal + airflow polishing</td>
+          <td style="text-align: right; font-weight: bold; color: var(--sea-deep);">₹1,499</td>
+        </tr>
+        <tr>
+          <td><strong>Composite Cavity Filling</strong></td>
+          <td>Tooth-colored organic resin filling, per tooth surface</td>
+          <td style="text-align: right; font-weight: bold; color: var(--sea-deep);">₹1,800</td>
+        </tr>
+        <tr>
+          <td><strong>Root Canal Treatment (RCT)</strong></td>
+          <td>Rotary biomechanical prep + sterile thermoplastic obturation</td>
+          <td style="text-align: right; font-weight: bold; color: var(--sea-deep);">₹4,500</td>
+        </tr>
+        <tr>
+          <td><strong>Metal-Free Zirconia Crown</strong></td>
+          <td>CAD/CAM customized aesthetic crown with 10-year warranty</td>
+          <td style="text-align: right; font-weight: bold; color: var(--sea-deep);">₹9,500</td>
+        </tr>
+        <tr>
+          <td><strong>Titanium Dental Implant</strong></td>
+          <td>Premium implant fixture placement + custom abutment & crown</td>
+          <td style="text-align: right; font-weight: bold; color: var(--sea-deep);">₹35,000</td>
+        </tr>
+        <tr>
+          <td><strong>In-Office Teeth Whitening</strong></td>
+          <td>Laser-assisted professional whitening, immediate shade boost</td>
+          <td style="text-align: right; font-weight: bold; color: var(--sea-deep);">₹8,500</td>
+        </tr>
+        <tr>
+          <td><strong>Clear Aligners Consultation</strong></td>
+          <td>Full 3D intraoral digital smile scan & orthodontic plan</td>
+          <td style="text-align: right; font-weight: bold; color: var(--sea-deep);">FREE</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Smile Membership Club (Loyalty plan) -->
+<section class="section reveal">
+  <div class="gallery-grid">
+    <div class="gallery-side" style="justify-content: center; padding: 40px;">
+      <span class="kicker">No Insurance?</span>
+      <h2 style="font-size:2rem; margin-bottom: 16px;">The Cusp Smile Club.</h2>
+      <p style="color:var(--ink-soft); line-height:1.6; margin-bottom:24px;">For individuals and small teams who do not have a private dental insurance policy, our Smile Club offers a simple way to access preventive care. For just ₹2,999/year per person, you get two cleanings, annual x-rays, and a 15% flat discount on all restorative or aesthetic fillings and root canals.</p>
+      <div>
+        <button class="btn btn-primary" onclick="window.location.href='404.html'">Join the Smile Club</button>
+      </div>
+    </div>
+    <div class="gallery-main card-hover-fx" style="min-height: 350px;">
+      <img src="assets/gallery_main.webp" alt="Happy family smiling with clean teeth" style="width:100%; height:100%; object-fit:cover; border-radius:16px;">
+    </div>
+  </div>
+</section>
+
+<!-- Pricing FAQs -->
+<section class="section alt reveal">
+  <div class="section-head center">
+    <span class="kicker">Pricing FAQ</span>
+    <h2>Billing, Insurances, and Payment plans.</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Can I pay in monthly EMIs for complex surgeries?</summary>
+      <p>Yes, we offer 0% interest-rate EMI plans through our partners (Bajaj Finserv, Pine Labs, and major credit cards) for any dental treatment plans exceeding ₹15,000.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How does the insurance billing work?</summary>
+      <p>We offer cashless treatments for patients covered under our partner networks (Star Health, HDFC Ergo, ICICI Lombard, Max Bupa). For other insurances, we provide detailed clinic invoices and dental certificates so you can seek reimbursement easily.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Are there any hidden consulting or sanitization fees?</summary>
+      <p>Absolutely not. The price quoted to you in the Cusp patient app before a procedure is 100% final. Dental consultation and clinical sanitization charges are always included in our base prices.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Flexible Financing Section -->
+  <section class="section reveal" style="padding: 60px 6vw; background: var(--surface);">
+    <div class="section-head center">
+      <span class="kicker">Financing Options</span>
+      <h2 style="font-size: 2rem; margin-bottom: 30px;">Flexible Payment Plans</h2>
+    </div>
+    <div style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px;">
+      
+      <div class="card-hover-fx" style="background: var(--porcelain-dim); border: 1px solid var(--line); border-radius: 16px; padding: 30px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 120px;">
+        <h4 style="font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--ink); margin: 0;">0% Interest EMI</h4>
+        <span style="font-size: 0.8rem; color: var(--ink-soft); margin-top: 8px;">Up to 12 months</span>
+      </div>
+      
+      <div class="card-hover-fx" style="background: var(--porcelain-dim); border: 1px solid var(--line); border-radius: 16px; padding: 30px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 120px;">
+        <h4 style="font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--ink); margin: 0;">CareCredit</h4>
+        <span style="font-size: 0.8rem; color: var(--ink-soft); margin-top: 8px;">Instant Approval</span>
+      </div>
+  
+      <div class="card-hover-fx" style="background: var(--porcelain-dim); border: 1px solid var(--line); border-radius: 16px; padding: 30px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 120px;">
+        <h4 style="font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--ink); margin: 0;">Stackly VIP</h4>
+        <span style="font-size: 0.8rem; color: var(--ink-soft); margin-top: 8px;">In-House Membership</span>
+      </div>
+  
+      <div class="card-hover-fx" style="background: var(--porcelain-dim); border: 1px solid var(--line); border-radius: 16px; padding: 30px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 120px;">
+        <h4 style="font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--ink); margin: 0;">HSA / FSA</h4>
+        <span style="font-size: 0.8rem; color: var(--ink-soft); margin-top: 8px;">Eligible Expenses</span>
+      </div>
+  
+      <div class="card-hover-fx" style="background: var(--porcelain-dim); border: 1px solid var(--line); border-radius: 16px; padding: 30px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 120px;">
+        <h4 style="font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--ink); margin: 0;">Insurance Concierge</h4>
+        <span style="font-size: 0.8rem; color: var(--ink-soft); margin-top: 8px;">We File Claims For You</span>
+      </div>
+  
+      <div class="card-hover-fx" style="background: var(--porcelain-dim); border: 1px solid var(--line); border-radius: 16px; padding: 30px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 120px;">
+        <h4 style="font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--ink); margin: 0;">Corporate Tie-ups</h4>
+        <span style="font-size: 0.8rem; color: var(--ink-soft); margin-top: 8px;">Employee Benefit Plans</span>
+      </div>
+
+    </div>
+  </section>
+<footer>
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom:12px;">
+            <a href="index.html" style="text-decoration:none; display:flex; align-items:center;">
+              <img src="assets/stackly_logo.webp" alt="Stackly Logo">
+            </a>
+          </div>
+          <p style="color:var(--ink-soft);font-size:0.88rem;max-width:32ch;line-height:1.55;">Neighborhood dental care with real-time booking and no waiting-room forms.</p>
+          <div class="social-links" style="display: flex; gap: 16px; margin-top: 24px;">
+            <a href="404.html" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="404.html" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="404.html" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg></a>
+            <a href="404.html" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+            <a href="404.html" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="login.html">Patient Login</a></li>
+            <li><a href="404.html">FAQ & Help Center</a></li>
+            <li><a href="404.html">Billing & Insurance</a></li>
+            <li><a href="404.html">Emergency Care</a></li>
+            <li><a href="404.html">Telehealth Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact & Subscribe</h4>
+          <p style="color:var(--ink-soft); font-size:0.9rem; line-height:1.6; margin-bottom:16px;">
+            hello@stackly.com<br>
+            +91 98765 43210
+          </p>
+          <form style="display:flex; flex-direction:column; gap:10px;" onsubmit="return handleNewsletter(event)">
+            <input type="email" placeholder="Email address" required style="width:100%; height:44px; padding:0 14px; border-radius:8px; border:1px solid rgba(15,23,42,0.15); font-family:inherit; font-size:0.9rem; background:var(--porcelain); outline:none; box-sizing:border-box;">
+            <button type="submit" style="width:100%; height:44px; padding:0 18px; border-radius:8px; background:var(--coral); color:#fff; border:none; font-weight:700; cursor:pointer; box-sizing:border-box; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span style="color:var(--ink-soft);">© 2026 Stackly Dental</span>
+        <div style="display:flex; gap:16px; flex-wrap:wrap;">
+          <a href="404.html" style="color:var(--ink-soft); text-decoration:none; transition:color 0.2s ease;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'">Privacy Policy</a>
+          <a href="404.html" style="color:var(--ink-soft); text-decoration:none; transition:color 0.2s ease;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'">Terms of Use</a>
+          <a href="404.html" style="color:var(--ink-soft); text-decoration:none; transition:color 0.2s ease;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'">Accessibility</a>
+        </div>
+      </div>
+    </footer>
+
+  <!-- Interactive Booking Modal -->
+  <div class="modal-overlay" id="booking-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h3 style="color:var(--ink);">Confirm your slot</h3>
+      <p>You are about to reserve the <strong id="modal-time-display" style="color:var(--ink);"></strong> slot for a general checkup at our Koramangala clinic.</p>
+      
+      <div class="field" style="text-align:left; margin-bottom: 20px;">
+        <label for="quick-phone" style="color:var(--ink);">Your Phone Number</label>
+        <input type="tel" id="quick-phone" placeholder="98765 43210" style="width:100%; padding:12px 16px; border-radius:8px; border:1px solid var(--line); margin-top:8px; font-family:inherit;" required>
+      </div>
+      
+      <button class="btn btn-primary btn-block" onclick="confirmBooking()">Confirm Booking</button>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

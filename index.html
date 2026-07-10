@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackly Dental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <!-- Premium 2-Second Loader -->
+  <div id="stackly-loader" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--porcelain); z-index: 9999; display: flex; align-items: center; justify-content: center; transition: opacity 0.6s ease, visibility 0.6s ease;">
+    <div style="position: relative; width: 240px; height: 240px; display: flex; align-items: center; justify-content: center;">
+      <!-- Spinning Outer Circle -->
+      <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; border: 2px solid rgba(255,255,255,0.1); border-top: 2px solid var(--sea); border-radius: 50%; animation: spinRing 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;"></div>
+      <div style="position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px; border: 2px solid rgba(255,255,255,0.05); border-bottom: 2px solid var(--coral); border-radius: 50%; animation: spinRing 2s linear infinite reverse;"></div>
+      <!-- Static Logo in Center -->
+      <img src="assets/stackly_logo.webp" alt="Loading..." style="height: 50px; width: auto; filter: brightness(0) invert(1); position: relative; z-index: 2;">
+    </div>
+  </div>
+  <script>
+    setTimeout(function() {
+      var loader = document.getElementById("stackly-loader");
+      if (loader) {
+        loader.style.opacity = "0";
+        loader.style.visibility = "hidden";
+        loader.style.pointerEvents = "none";
+        setTimeout(function() { loader.remove(); }, 600);
+      }
+    }, 2000);
+  </script>
+
+  
+
+  <!-- Topbar Header -->
+  <div class="topbar glass-nav">
+    <div class="logo">
+      <a href="index.html" style="text-decoration:none; display:flex; align-items:center;">
+        <img src="assets/stackly_logo.webp" alt="Stackly Logo" style="height: 120px; width: auto; object-fit: contain; margin-top: -8px;">
+      </a>
+    </div>
+    <div class="nav-links">
+      <a class="navlink active" href="index.html#home">Home</a>
+      <a class="navlink" href="about.html">About</a>
+      <a class="navlink" href="services.html">Services</a>
+      <a class="navlink" href="pricing.html">Pricing</a>
+      <a class="navlink" href="contact.html">Contact</a>
+      <div class="mobile-only-btns">
+        <a class="btn btn-ghost" href="login.html">Log In</a>
+        <a class="btn btn-primary" href="signup.html">Create Account</a>
+      </div>
+    </div>
+    <div class="auth-btns" style="display:flex; gap:12px;">
+      <button class="btn btn-ghost" onclick="window.location.href='login.html'">Log In</button>
+      <button class="btn btn-primary" onclick="window.location.href='signup.html'">Create Account</button>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+  </div>
+  <div class="mobile-overlay" onclick="toggleMobileMenu()"></div>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-bg" style="position: relative; min-height: 100vh; height: auto; display: flex; align-items: center; overflow: hidden; padding-top: 120px; padding-bottom: 80px;">
+    <!-- Background Slider -->
+    <div class="hero-bg-slider" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+      <div class="slide active" style="background-image: url('assets/parallax_clinic.webp'); background-size: cover; background-position: center; width:100%; height:100%; position:absolute; opacity:1; transition: opacity 1s;"></div>
+    </div>
+    <!-- Dark Gradient Overlay -->
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to right, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.4) 100%); z-index: 2;"></div>
+
+    <div style="position: relative; z-index: 3; max-width: 1250px; margin: 0 auto; width: 100%; padding: 0 5vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 40px;">
+      <!-- Left side -->
+      <div style="max-width: 650px; flex: 1; min-width: 280px;">
+        <span class="kicker" style="color: var(--coral);">Welcome to Stackly</span>
+        <h1 style="font-family: 'Fraunces', serif; font-size: clamp(2.5rem, 8vw, 5rem); color: #fff; line-height: 1.1; margin: 16px 0 24px;">Redefining the <br>Dental Experience</h1>
+        <p style="font-size: clamp(1rem, 4vw, 1.25rem); color: rgba(255,255,255,0.85); line-height: 1.6; margin-bottom: 40px;">
+          Experience world-class cosmetic and restorative dentistry in a luxurious, spa-like environment designed exclusively for your comfort.
+        </p>
+        
+        
+      </div>
+      
+      <!-- Right side card -->
+      <div class="hero-booking-card" style="background: rgba(140, 85, 60, 0.8); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: clamp(24px, 5vw, 40px); width: 100%; max-width: 400px; flex-shrink: 0; box-shadow: 0 24px 60px rgba(0,0,0,0.4);">
+        <h3 style="font-family: 'Fraunces', serif; font-size: 1.8rem; color: #fff; margin-bottom: 8px;">Begin your journey</h3>
+        <p style="color: rgba(255,255,255,0.7); margin-bottom: 24px; font-size: 0.95rem;">Select an option below to get started.</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;">
+          <a href="404.html" class="btn btn-primary" style="width: 100%; text-align: center; justify-content: center; padding: 14px;">Book your first visit</a>
+          <a href="404.html" class="btn btn-ghost" style="width: 100%; text-align: center; justify-content: center; padding: 14px; border-color: rgba(255,255,255,0.2); color: #fff;">Patient Login</a>
+        </div>
+        
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;">
+          <div style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; color: var(--coral); text-transform: uppercase; margin-bottom: 8px;">Questions? Call us directly</div>
+          <a href="tel:+919876543210" style="display: block; font-family: 'Fraunces', serif; font-size: 1.6rem; color: #fff; margin-bottom: 4px; text-decoration: none;">+91 98765 43210</a>
+          <div style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">Open Today: 9:00 AM - 6:00 PM</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats & Partners Band -->
+  <section class="stats-partner-band reveal reveal-delay-1">
+    <div class="trust-strip center-strip" style="gap:50px;">
+      <div class="ts-item"><span class="ts-num">15K+</span><span class="ts-label">Smiles Transformed</span></div>
+      <div class="ts-item"><span class="ts-num">4.9/5</span><span class="ts-label">Top Rated Clinic</span></div>
+      <div class="ts-item"><span class="ts-num">4</span><span class="ts-label">Specialist Doctors</span></div>
+    </div>
+    <div class="partner-divider"></div>
+    <div class="partner-strip" style="gap: 30px; margin: 0; padding: 0;">
+      <span style="font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); margin-right: 10px;">Flexible Financing</span>
+        <div class="partner-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sea);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>0% EMI Plans</div>
+        <div class="partner-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sea);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>CareCredit</div>
+        <div class="partner-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sea);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Stackly VIP</div>
+        <div class="partner-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sea);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>HSA/FSA</div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section reveal" style="padding: 80px 6vw; background: var(--surface);">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 1200px; margin: 0 auto; align-items: center;">
+
+      <!-- LEFT: Image -->
+      <div style="position: relative; border-radius: 28px; overflow: hidden; height: 580px; box-shadow: 0 24px 60px rgba(0,0,0,0.12);">
+        <img src="assets/parallax_clinic.webp" alt="Luxury Clinic Interior" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        <!-- Floating badge -->
+        <div style="position: absolute; bottom: 24px; left: 24px; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); padding: 16px 20px; border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); display: flex; align-items: center; gap: 14px; border: 1px solid var(--line);">
+          <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--sea); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </div>
+          <div>
+            <div style="font-family:'Fraunces',serif; font-size:1rem; font-weight:700; color:var(--sea-deep);">Award Winning</div>
+            <div style="color:var(--ink-soft); font-size:0.82rem;">Design &amp; Care</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Content -->
+      <div>
+        <span class="kicker">The Stackly Difference</span>
+        <h2 style="font-size: clamp(1.9rem, 3.2vw, 2.8rem); margin: 12px 0 20px; color: var(--ink); line-height: 1.15;">Elevating dental care to an art form.</h2>
+        <p style="font-size: 1.05rem; color: var(--ink-soft); line-height: 1.7; margin-bottom: 36px;">We believe dental care should be an experience to look forward to. Discover a new standard of luxury, comfort, and clinical excellence designed exclusively for you.</p>
+
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+
+          <!-- Feature 1 -->
+          <div style="display: flex; gap: 18px; align-items: flex-start;">
+            <div style="flex-shrink: 0; width: 52px; height: 52px; border-radius: 16px; background: rgba(217,119,6,0.1); color: var(--coral); display: flex; align-items: center; justify-content: center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; color:var(--sea-deep); margin-bottom:6px;">Master Specialists</h3>
+              <p style="color:var(--ink-soft); line-height:1.6; font-size:0.95rem; margin:0;">Our hand-picked cosmetic and restorative specialists bring decades of world-class expertise.</p>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div style="display: flex; gap: 18px; align-items: flex-start;">
+            <div style="flex-shrink: 0; width: 52px; height: 52px; border-radius: 16px; background: rgba(15,118,110,0.1); color: var(--sea); display: flex; align-items: center; justify-content: center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+            </div>
+            <div>
+              <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; color:var(--sea-deep); margin-bottom:6px;">Spa-like Atmosphere</h3>
+              <p style="color:var(--ink-soft); line-height:1.6; font-size:0.95rem; margin:0;">Say goodbye to clinical anxiety. Experience treatment in a luxurious, stress-free setting.</p>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div style="display: flex; gap: 18px; align-items: flex-start;">
+            <div style="flex-shrink: 0; width: 52px; height: 52px; border-radius: 16px; background: rgba(217,119,6,0.1); color: var(--coral); display: flex; align-items: center; justify-content: center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9z"></path></svg>
+            </div>
+            <div>
+              <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; color:var(--sea-deep); margin-bottom:6px;">Next-Gen Technology</h3>
+              <p style="color:var(--ink-soft); line-height:1.6; font-size:0.95rem; margin:0;">We invest in the absolute latest innovations ensuring faster, safer, and incredibly precise treatments.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section reveal" style="padding-top: 100px; padding-bottom: 100px; background: var(--surface);">
+    <div style="max-width: 800px; margin: 0 auto; padding: 0 6vw;">
+      <div class="section-head center" style="margin-bottom: 60px;">
+        <span class="kicker">FAQ</span>
+        <h2>Frequently Asked Questions</h2>
+        <p style="font-size: 1.15rem; color: var(--ink-soft); line-height: 1.6;">Everything you need to know about our treatments, process, and the Stackly experience.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="border: 1px solid var(--line); border-radius: 16px; padding: 24px; cursor: pointer; transition: all 0.3s ease; background: var(--surface);" onmouseover="this.style.borderColor='var(--coral)'" onmouseout="this.style.borderColor='var(--line)'">
+          <h3 style="font-family: 'Fraunces', serif; font-size: clamp(1rem, 4vw, 1.25rem); color: var(--sea-deep); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+            Does cosmetic dentistry hurt?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--coral);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </h3>
+          <p style="color: var(--ink-soft); line-height: 1.6; margin: 0;">Not at all. We utilize the absolute latest in painless dentistry technology and offer various sedation options to ensure your experience is entirely stress-free and comfortable.</p>
+        </div>
+        <div style="border: 1px solid var(--line); border-radius: 16px; padding: 24px; cursor: pointer; transition: all 0.3s ease; background: var(--surface);" onmouseover="this.style.borderColor='var(--coral)'" onmouseout="this.style.borderColor='var(--line)'">
+          <h3 style="font-family: 'Fraunces', serif; font-size: clamp(1rem, 4vw, 1.25rem); color: var(--sea-deep); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+            How long do porcelain veneers last?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--coral);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </h3>
+          <p style="color: var(--ink-soft); line-height: 1.6; margin: 0;">With proper care and maintenance, our premium porcelain veneers can last anywhere from 10 to 15 years, and often much longer. We use only the highest-grade materials for maximum durability.</p>
+        </div>
+        <div style="border: 1px solid var(--line); border-radius: 16px; padding: 24px; cursor: pointer; transition: all 0.3s ease; background: var(--surface);" onmouseover="this.style.borderColor='var(--coral)'" onmouseout="this.style.borderColor='var(--line)'">
+          <h3 style="font-family: 'Fraunces', serif; font-size: clamp(1rem, 4vw, 1.25rem); color: var(--sea-deep); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+            Do you accept my insurance?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--coral);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </h3>
+          <p style="color: var(--ink-soft); line-height: 1.6; margin: 0;">We work with a wide network of major insurance providers including Star Health, HDFC Ergo, ICICI Lombard, and Max Bupa. Our billing team will handle all claims to maximize your benefits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Bento Showcase -->
+  <!-- Services Bento Showcase -->
+  <section class="section alt reveal">
+    <div class="section-head center">
+      <span class="kicker">Our Services</span>
+      <h2>State-of-the-art care, tailored for you.</h2>
+      <p style="margin-top:16px; color:var(--ink-soft); max-width:60ch; margin-left:auto; margin-right:auto;">From routine cleanings to advanced restorative procedures, we offer a full spectrum of dental services under one roof.</p>
+    </div>
+    <div class="bento-grid">
+      <div class="bento-item card-hover-fx reveal" style="background-image: url('assets/srv_cosmetic.webp');">
+        <div class="bento-overlay"></div>
+        <div class="bento-content">
+          <span class="bento-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.5 1 4 1 7 0 3 .5 5 2 5 1.5 0 1.5-3 1.5-5s.5-3 1.5-3 1.5 1 1.5 3 0 5 1.5 5c1.5 0 2-2 2-5 0-3 1-4.5 1-7 0-3.5-2.5-6-6-6z"/></svg>
+          </span>
+          <h3>Cosmetic Dentistry</h3>
+          <p>Veneers, whitening, and complete smile makeovers crafted to perfection.</p>
+          <a href="404.html" class="bento-link">Explore Cosmetic &rarr;</a>
+        </div>
+      </div>
+      <div class="bento-item card-hover-fx reveal reveal-delay-1" style="background-image: url('assets/srv_implant.webp');">
+        <div class="bento-overlay"></div>
+        <div class="bento-content">
+          <span class="bento-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+          </span>
+          <h3>Implants &amp; Surgery</h3>
+          <p>3D-guided precision implants and pain-free oral surgery.</p>
+          <a href="404.html" class="bento-link">Explore Surgery &rarr;</a>
+        </div>
+      </div>
+      <div class="bento-item card-hover-fx reveal reveal-delay-2" style="background-image: url('assets/srv_general.webp');">
+        <div class="bento-overlay"></div>
+        <div class="bento-content">
+          <span class="bento-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <h3>General &amp; Pediatric</h3>
+          <p>Gentle cleanings, exams, and check-ups for the whole family.</p>
+          <a href="404.html" class="bento-link">Explore General &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smile Transformations -->
+  <section class="section section-md reveal">
+    <div class="gallery-grid" style="align-items: center;">
+      <div class="gallery-main card-hover-fx" style="position:relative; min-height:360px; border-radius:24px; overflow:hidden;">
+        <img src="assets/gallery_smile.webp" alt="Beautiful healthy smile" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0;">
+        <div style="position:absolute; bottom:20px; right:20px; background:rgba(255,255,255,0.9); padding:10px 16px; border-radius:12px; font-weight:700; font-size:0.85rem; color:var(--sea-deep); backdrop-filter:blur(10px);">Veneers &amp; Whitening</div>
+      </div>
+      <div class="gallery-side" style="padding-left: 40px;">
+        <span class="kicker">Real Results</span>
+        <h2 style="font-size:2.2rem; margin-bottom:16px;">Transformations that speak for themselves.</h2>
+        <p style="color:var(--ink-soft); line-height:1.6; margin-bottom:24px;">Whether it's subtle whitening or a complete smile makeover with veneers and implants, we focus on delivering natural, beautiful results that last.</p>
+        <div style="display:flex; gap: 20px; align-items:center;">
+          <div style="font-family:'Fraunces',serif; font-size:1.8rem; font-weight:700; color:var(--sea-deep);">10+</div>
+          <p style="font-size: 0.9rem; color:var(--ink-soft); margin:0; line-height:1.4;">Years of experience in<br>cosmetic restorations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meet the Specialists -->
+    <section class="section reveal" style="padding-top: 100px; padding-bottom: 100px; background: var(--surface);">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 1200px; margin: 0 auto; align-items: center;" class="founder-grid">
+      <div class="reveal reveal-delay-1" style="position: relative;">
+        <img src="assets/founder_dentist.webp" alt="Dr. Founder" style="border-radius: 24px; box-shadow: var(--shadow); width: 100%; height: auto; object-fit: cover; max-height: 600px;">
+        <div style="position: absolute; bottom: -20px; right: -20px; background: var(--porcelain); padding: 24px; border-radius: 16px; box-shadow: var(--shadow); max-width: 250px;" class="founder-badge">
+          <h4 style="font-family:'Fraunces', serif; font-size: 1.2rem; margin:0 0 8px;">Dr. Marcus Chen</h4>
+          <p style="font-size: 0.9rem; margin:0; color:var(--ink-soft);">Lead Founder & Clinical Director</p>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <span class="kicker">Meet the Founder</span>
+        <h2 style="font-size: clamp(2rem, 3.5vw, 2.8rem); margin: 16px 0 24px; color: var(--ink); line-height: 1.15;">Dentistry should feel like a luxury, not a chore.</h2>
+        <p style="font-size: 1.1rem; line-height: 1.6; color: var(--ink-soft); margin-bottom: 24px;">
+          "When we designed Stackly Dental, we threw out the old rulebook. No more sterile waiting rooms, no more confusing billing, and absolutely no more anxiety. I wanted to build a sanctuary where clinical excellence meets five-star hospitality."
+        </p>
+        <p style="font-size: 1.1rem; line-height: 1.6; color: var(--ink-soft); margin-bottom: 32px;">
+          Our entire philosophy is centered around proactive, painless care. We use the finest technology and materials because your smile deserves nothing less than perfection.
+        </p>
+        <div style="display:flex; align-items:center; gap: 16px;">
+          <img src="assets/avatars/dr_arjun.webp" alt="Signature" style="height: 48px; border-radius:50%; filter: grayscale(100%);"> 
+          <span style="font-family:'Fraunces', serif; font-style: italic; font-size: 1.2rem; color:var(--sea-deep);">Dr. Marcus Chen</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="section reveal">
+    <div class="section-head center">
+      <span class="kicker">Meet the Team</span>
+      <h2>World-class specialists, locally.</h2>
+      <p style="margin-top:16px; color:var(--ink-soft); max-width:60ch; margin-left:auto; margin-right:auto;">Our doctors are specialists in their fields, committed to the highest standards of clinical care.</p>
+    </div>
+    <div class="doctor-grid" style="margin-top:40px;">
+      <div class="doctor-card reveal card-hover-fx"><div class="doctor-avatar"><img src="assets/avatars/dr_meera.webp" alt="Dr. Meera Nair"></div><h3>Dr. Meera Nair</h3><div class="spec">General &amp; Preventive</div></div>
+      <div class="doctor-card reveal reveal-delay-1 card-hover-fx"><div class="doctor-avatar"><img src="assets/avatars/dr_arjun.webp" alt="Dr. Arjun Verma"></div><h3>Dr. Arjun Verma</h3><div class="spec">Cosmetic Dentistry</div></div>
+      <div class="doctor-card reveal reveal-delay-2 card-hover-fx"><div class="doctor-avatar"><img src="assets/avatars/dr_sana.webp" alt="Dr. Sana Khan"></div><h3>Dr. Sana Khan</h3><div class="spec">Oral Surgery</div></div>
+      <div class="doctor-card reveal reveal-delay-3 card-hover-fx"><div class="doctor-avatar"><img src="assets/avatars/dr_rohit.webp" alt="Dr. Rohit Pillai"></div><h3>Dr. Rohit Pillai</h3><div class="spec">Pediatric Dentistry</div></div>
+    </div>
+    <div style="text-align:center; margin-top:30px;"><button class="btn btn-ghost" onclick="window.location.href='404.html'">Learn more about our team</button></div>
+  </section>
+
+  <!-- Parallax Clinic Tour -->
+  <section class="parallax-section reveal">
+    <div class="parallax-overlay">
+      <div class="parallax-content reveal reveal-delay-1">
+        <h2>A clinic designed for comfort.</h2>
+        <p>No waiting rooms. No clinical smells. Just noise-cancelling headphones, warm towels, and a view.</p>
+        <button class="btn btn-primary" onclick="window.location.href='404.html'">Take the tour</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="section alt reveal">
+    <div class="section-head center">
+      <span class="kicker">How it works</span>
+      <h2>Your journey to a healthier smile.</h2>
+      <p style="margin-top:16px; color:var(--ink-soft); max-width:60ch; margin-left:auto; margin-right:auto;">We have simplified dentistry. No paperwork, no phone tag, just seamless care.</p>
+    </div>
+    <div class="steps-row" style="margin-top:40px;">
+      <div class="step-card card-hover-fx reveal"><div class="step-num">1</div><h3>Book in 60 Seconds</h3><p>Choose your service and pick any open time slot online. We'll instantly confirm your visit.</p></div>
+      <div class="step-card card-hover-fx reveal reveal-delay-1"><div class="step-num">2</div><h3>Relaxed, Caring Visit</h3><p>Arrive and be seated immediately. Enjoy modern comforts, a gentle exam, and real-time digital screens.</p></div>
+      <div class="step-card card-hover-fx reveal reveal-delay-2"><div class="step-num">3</div><h3>Simple Follow-up</h3><p>Access your x-rays, care instructions, and billing history through your private online dashboard.</p></div>
+    </div>
+  </section>
+
+  <!-- Patient Experience Section -->
+  <section class="section section-md reveal">
+    <div class="gallery-grid" style="align-items: center;">
+      <div class="gallery-main card-hover-fx" style="position:relative; min-height:360px; border-radius:24px; overflow:hidden;">
+        <img src="assets/happy_patient.webp" alt="Happy patient in clinic" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0;">
+      </div>
+      <div class="gallery-side" style="padding-left: 40px;">
+        <span class="kicker">Patient Experience</span>
+        <h2 style="font-size:2.2rem; margin-bottom:16px;">Dentistry without the anxiety.</h2>
+        <p style="color:var(--ink-soft); line-height:1.6; margin-bottom:24px;">From the moment you walk through our doors, our priority is your comfort. With our warm, welcoming staff, relaxing ambiance, and gentle approach to care, you'll leave with a smile every time.</p>
+        <button class="btn btn-dark" onclick="window.location.href='404.html'">Read Our Story</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advanced Technology Section -->
+  <section class="section reveal" style="padding-top: 80px; padding-bottom: 80px; background-color: var(--porcelain-dim);">
+    <div class="gallery-grid" style="align-items: center;">
+      <div class="gallery-side" style="padding-right: 40px;">
+        <span class="kicker">Innovation</span>
+        <h2 style="font-size:2.2rem; margin-bottom:16px;">State-of-the-art dental technology.</h2>
+        <p style="color:var(--ink-soft); line-height:1.6; margin-bottom:24px;">We leverage the latest advancements in digital dentistry, including 3D intraoral scanners and painless injection systems, to ensure precise, efficient, and comfortable treatments.</p>
+        <button class="btn btn-dark" onclick="window.location.href='404.html'">Explore Services</button>
+      </div>
+      <div class="gallery-main card-hover-fx" style="position:relative; min-height:360px; border-radius:24px; overflow:hidden;">
+        <img src="assets/dental_tech.webp" alt="Advanced dental technology" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0;">
+      </div>
+    </div>
+  </section>
+  <!-- 6-Step Dental Checkup Section -->
+  <section class="section reveal" style="padding-top: 80px; padding-bottom: 80px; background: var(--surface);">
+    <div class="section-head center">
+      <span class="kicker">How We Care For You</span>
+      <h2>Our 6-Step Dental Maintenance</h2>
+      <p style="margin-top:16px; color:var(--ink-soft); max-width:60ch; margin-left:auto; margin-right:auto;">Experience a comprehensive, step-by-step approach to maintaining your perfect smile, backed by advanced technology and gentle care.</p>
+    </div>
+    
+    <div style="max-width: 1250px; margin: 40px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px; padding: 0 6vw;">
+      
+      <!-- Step 1 -->
+      <div class="card-hover-fx" style="background: var(--porcelain-dim); border: 1px solid var(--line); border-radius: 24px; padding: 32px; text-align: center;">
+        <div style="width: 140px; height: 140px; margin: 0 auto 24px; border-radius: 50%; overflow: hidden; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.05); box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+          <img src="assets/step1_exam.webp" alt="Comprehensive Exam" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <h3 style="font-family: 'Fraunces', serif; font-size: 1.3rem; color: var(--ink); margin-bottom: 12px;">1. Visual Exam</h3>
+        <p style="color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6; margin: 0;">A thorough visual inspection of your teeth and gums to identify any immediate concerns.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="card-hover-fx" style="background: var(--porcelain-dim); border: 1px solid var(--line); border-radius: 24px; padding: 32px; text-align: center;">
+        <div style="width: 140px; height: 140px; margin: 0 auto 24px; border-radius: 50%; overflow: hidden; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.05); box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+          <img src="assets/step2_xray.webp" alt="Digital X-Rays" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <h3 style="font-family: 'Fraunces', serif; font-size: 1.3rem; color: var(--ink); margin-bottom: 12px;">2. Digital Scans</h3>
+        <p style="color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6; margin: 0;">Low-radiation 3D imaging to detect hidden issues below the gumline and between teeth.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="card-hover-fx" style="background: var(--porcelain-dim); border: 1px solid var(--line); border-radius: 24px; padding: 32px; text-align: center;">
+        <div style="width: 140px; height: 140px; margin: 0 auto 24px; border-radius: 50%; overflow: hidden; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.05); box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+          <img src="assets/step3_cleaning.webp" alt="Deep Cleaning" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <h3 style="font-family: 'Fraunces', serif; font-size: 1.3rem; color: var(--ink); margin-bottom: 12px;">3. Deep Cleaning</h3>
+        <p style="color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6; margin: 0;">Gentle ultrasonic scaling to remove stubborn plaque and tartar buildup from enamel.</p>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="card-hover-fx" style="background: var(--porcelain-dim); border: 1px solid var(--line); border-radius: 24px; padding: 32px; text-align: center;">
+        <div style="width: 140px; height: 140px; margin: 0 auto 24px; border-radius: 50%; overflow: hidden; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.05); box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+          <img src="assets/step4_polish.webp" alt="Enamel Polishing" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <h3 style="font-family: 'Fraunces', serif; font-size: 1.3rem; color: var(--ink); margin-bottom: 12px;">4. Enamel Polish</h3>
+        <p style="color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6; margin: 0;">Smoothing the tooth surface to remove superficial stains and prevent plaque attachment.</p>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="card-hover-fx" style="background: var(--porcelain-dim); border: 1px solid var(--line); border-radius: 24px; padding: 32px; text-align: center;">
+        <div style="width: 140px; height: 140px; margin: 0 auto 24px; border-radius: 50%; overflow: hidden; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.05); box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+          <img src="assets/step5_fluoride.webp" alt="Fluoride Treatment" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <h3 style="font-family: 'Fraunces', serif; font-size: 1.3rem; color: var(--ink); margin-bottom: 12px;">5. Fluoride Therapy</h3>
+        <p style="color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6; margin: 0;">Targeted application of minerals to remineralize enamel and protect against cavities.</p>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="card-hover-fx" style="background: var(--porcelain-dim); border: 1px solid var(--line); border-radius: 24px; padding: 32px; text-align: center;">
+        <div style="width: 140px; height: 140px; margin: 0 auto 24px; border-radius: 50%; overflow: hidden; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.05); box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+          <img src="assets/step6_plan.webp" alt="Personalized Care Plan" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <h3 style="font-family: 'Fraunces', serif; font-size: 1.3rem; color: var(--ink); margin-bottom: 12px;">6. Care Plan</h3>
+        <p style="color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6; margin: 0;">Customized advice for daily maintenance, tailored specifically to your oral health profile.</p>
+      </div>
+      
+    </div>
+    
+    <div style="text-align: center; margin-top: 50px;">
+      <a href="404.html" class="btn btn-ghost" style="display:inline-flex; align-items:center; gap:8px; font-weight:600; text-decoration:none;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download Free Patient Guide
+      </a>
+    </div>
+  </section>
+  <!-- Treatment Cost Calculator Section -->
+    <section class="section reveal" style="position:relative; padding: 100px 6vw; background-image: url('assets/luxury_dental_bg.webp'); background-size: cover; background-position: center;">
+    <div style="position: absolute; inset:0; background: rgba(10, 22, 20, 0.75);"></div>
+    <div style="position:relative; z-index:2; max-width: 1000px; margin: 0 auto; display:grid; grid-template-columns: 1fr 1fr; gap:64px; align-items:center;" class="membership-grid">
+      <div>
+        <span class="kicker" style="color:var(--coral);">No Insurance? No Problem.</span>
+        <h2 style="font-size: clamp(2.2rem, 4vw, 3rem); margin: 16px 0 24px; color: #fff; line-height: 1.15;">The Stackly Smiles Membership</h2>
+        <p style="font-size: 1.15rem; line-height: 1.6; color: rgba(255,255,255,0.8); margin-bottom: 32px;">
+          Premium dental care should be accessible. Our in-house membership gives you world-class preventive care and exclusive discounts, all for one simple monthly fee.
+        </p>
+        <ul style="list-style:none; padding:0; margin:0 0 32px; display:flex; flex-direction:column; gap:16px;">
+          <li style="display:flex; align-items:center; gap:12px; color:#fff; font-size:1.1rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            2 Free Exams & Cleanings per year
+          </li>
+          <li style="display:flex; align-items:center; gap:12px; color:#fff; font-size:1.1rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            Free digital X-rays and scans
+          </li>
+          <li style="display:flex; align-items:center; gap:12px; color:#fff; font-size:1.1rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            20% Off all cosmetic & restorative treatments
+          </li>
+        </ul>
+      </div>
+      <div class="glass-card" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 48px; text-align:center;">
+        <div style="font-size: 1.2rem; color: rgba(255,255,255,0.7); text-transform:uppercase; letter-spacing:2px; margin-bottom:16px;">Adult Plan</div>
+        <div style="font-family:'Fraunces', serif; font-size: 4rem; color:#fff; margin-bottom:8px;">$35<span style="font-size:1.2rem; font-family:'Manrope',sans-serif; color:rgba(255,255,255,0.6);">/mo</span></div>
+        <div style="color: rgba(255,255,255,0.7); margin-bottom:32px;">Billed annually ($420/yr)</div>
+        <button class="btn btn-primary" onclick="window.location.href='404.html'" style="width:100%; justify-content:center; padding:16px; font-size:1.1rem;">Join Membership</button>
+      </div>
+    </div>
+  </section>
+
+<section class="section alt reveal reveal-scale" id="calculator">
+    <div class="section-head center">
+      <span class="kicker">Estimate Your Care</span>
+      <h2>Dental Treatment Cost Calculator</h2>
+      <p style="margin-top:16px; color:var(--ink-soft); max-width:60ch; margin-left:auto; margin-right:auto;">Select a treatment type to calculate base rates and estimate your cashless insurance coverage.</p>
+    </div>
+    <div class="calc-container">
+      <div class="calc-options-panel card-hover-fx">
+        <h3 style="font-size:1.15rem; margin-bottom:18px; font-family:'Fraunces',serif; color:var(--ink);">1. Select Treatment</h3>
+        <div class="calc-treatment-grid">
+          <button type="button" class="calc-treatment-btn active" onclick="selectCalcTreatment('scaling', this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.5 1 4 1 7 0 3 .5 5 2 5 1.5 0 1.5-3 1.5-5s.5-3 1.5-3 1.5 1 1.5 3 0 5 1.5 5c1.5 0 2-2 2-5 0-3 1-4.5 1-7 0-3.5-2.5-6-6-6z"/></svg>Clean &amp; Polish</button>
+          <button type="button" class="calc-treatment-btn" onclick="selectCalcTreatment('filling', this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Composite Filling</button>
+          <button type="button" class="calc-treatment-btn" onclick="selectCalcTreatment('rct', this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;"><path d="M12 22v-5M9 8V2h6v6M12 17V8"/></svg>Root Canal</button>
+          <button type="button" class="calc-treatment-btn" onclick="selectCalcTreatment('crown', this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Zirconia Crown</button>
+          <button type="button" class="calc-treatment-btn" onclick="selectCalcTreatment('implant', this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;"><path d="M10 2v8M14 2v8M6 10h12M8 10v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V10"/></svg>Dental Implant</button>
+          <button type="button" class="calc-treatment-btn" onclick="selectCalcTreatment('whitening', this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>Whitening</button>
+        </div>
+        <div class="calc-slider-box">
+          <label id="calc-qty-label">Sessions / Visits <span class="val" id="calc-qty-val">1</span></label>
+          <input type="range" class="calc-slider" id="calc-qty" min="1" max="1" value="1" oninput="handleCalcSlider(this.value)">
+        </div>
+        <div class="calc-toggle-box">
+          <span class="calc-toggle-label">Partner Network Insurance (cashless)</span>
+          <label class="calc-switch"><input type="checkbox" id="calc-ins" onchange="calculateCost()"><span class="calc-slider-switch"></span></label>
+        </div>
+      </div>
+      <div class="calc-result-panel card-hover-fx">
+        <div class="calc-result-header">
+          <h4>Estimated Out-of-Pocket Cost</h4>
+          <div class="calc-result-val" id="calc-price-display">₹1,499</div>
+          <p style="font-size:0.82rem; color:#9FC2BC; margin:4px 0 0; line-height:1.4;">Final rates are determined after clinical scans &amp; diagnostics.</p>
+        </div>
+        <div class="calc-result-breakdown">
+          <div class="calc-breakdown-row"><span>Base Subtotal</span><span id="calc-breakdown-sub">₹1,499</span></div>
+          <div class="calc-breakdown-row" style="color:#8FD9C4;"><span>Cashless Insurance Share</span><span id="calc-breakdown-ins">- ₹0</span></div>
+          <div class="calc-breakdown-row total"><span>Estimated Total</span><span>See Display</span></div>
+          <button type="button" class="btn btn-primary" onclick="window.location.href='signup.html'" style="margin-top:15px; width:100%;">Book This Visit Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section reveal" style="padding: 60px 6vw; background: var(--porcelain);">
+    <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
+      <h3 style="font-family:'Fraunces', serif; font-size: 1.6rem; color: var(--ink); margin-bottom: 32px;">In-Network with Major Providers</h3>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap: 40px; filter: grayscale(100%) opacity(0.6);" class="insurance-strip">
+        <div style="font-weight:800; font-size:1.4rem;">DELTA DENTAL</div>
+        <div style="font-weight:800; font-size:1.4rem;">MetLife</div>
+        <div style="font-weight:800; font-size:1.4rem;">Cigna</div>
+        <div style="font-weight:800; font-size:1.4rem;">Aetna</div>
+        <div style="font-weight:800; font-size:1.4rem;">BlueCross</div>
+        <div style="font-weight:800; font-size:1.4rem;">CareCredit</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="testimonials">
+    <div class="section-head center">
+      <span class="kicker">Testimonials</span>
+      <h2>Don't just take our word for it.</h2>
+    </div>
+    <div class="carousel-viewport">
+      <div class="carousel-track" id="carousel-track">
+        <div class="carousel-slide"><div class="testi-card card-hover-fx" style="height:100%;"><div class="testi-stars">★★★★★</div><p class="quote-text">"The most luxurious dental experience I've ever had. They actually make you look forward to your visit."</p><div class="testi-who"><div class="testi-avatar"><img src="assets/avatars/testi_45.webp" alt="Ananya R."></div><div><div class="testi-name">Ananya R.</div><div class="testi-sub">Veneers Patient</div></div></div></div></div>
+        <div class="carousel-slide"><div class="testi-card card-hover-fx" style="height:100%;"><div class="testi-stars">★★★★★</div><p class="quote-text">"Completely painless implant surgery. The 3D scan technology they use is mind-blowing."</p><div class="testi-who"><div class="testi-avatar"><img src="assets/avatars/testi_51.webp" alt="Rahul K."></div><div><div class="testi-name">Rahul K.</div><div class="testi-sub">Implant Patient</div></div></div></div></div>
+        <div class="carousel-slide"><div class="testi-card card-hover-fx" style="height:100%;"><div class="testi-stars">★★★★★</div><p class="quote-text">"My kids love coming here. Dr. Pillai is magic with children. Highly recommended!"</p><div class="testi-who"><div class="testi-avatar"><img src="assets/avatars/testi_48.webp" alt="Sneha M."></div><div><div class="testi-name">Sneha M.</div><div class="testi-sub">Family Plan</div></div></div></div></div>
+        <div class="carousel-slide"><div class="testi-card card-hover-fx" style="height:100%;"><div class="testi-stars">★★★★★</div><p class="quote-text">"Clean and modern facility. Dr. Nair explained the entire scan process clearly. Best experience in Koramangala."</p><div class="testi-who"><div class="testi-avatar"><img src="assets/avatars/testi_33.webp" alt="Vikram S."></div><div><div class="testi-name">Vikram S.</div><div class="testi-sub">General Care</div></div></div></div></div>
+        <div class="carousel-slide"><div class="testi-card card-hover-fx" style="height:100%;"><div class="testi-stars">★★★★★</div><p class="quote-text">"Love the transparent pricing list. I paid exactly what the app estimated. Cashless process was seamless."</p><div class="testi-who"><div class="testi-avatar"><img src="assets/avatars/testi_12.webp" alt="Megha J."></div><div><div class="testi-name">Megha J.</div><div class="testi-sub">Aligners Patient</div></div></div></div></div>
+        <div class="carousel-slide"><div class="testi-card card-hover-fx" style="height:100%;"><div class="testi-stars">★★★★★</div><p class="quote-text">"From the moment I walked in, I felt at ease. The aesthetic of the clinic and the professionalism of the staff are unmatched."</p><div class="testi-who"><div class="testi-avatar"><img src="assets/avatars/testi_65.webp" alt="Karthik N."></div><div><div class="testi-name">Karthik N.</div><div class="testi-sub">Root Canal Patient</div></div></div></div></div>
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" onclick="moveSlide(-1)">&larr;</button>
+      <div class="carousel-dots" id="carousel-dots"></div>
+      <button class="carousel-btn" onclick="moveSlide(1)">&rarr;</button>
+    </div>
+  </section>
+
+  <!-- Oral Health Tips -->
+  <section class="section reveal">
+    <div class="section-head center">
+      <span class="kicker">Oral Health Library</span>
+      <h2>Simple habits that transform your smile.</h2>
+    </div>
+    <div class="blog-grid">
+      
+      <div class="blog-card card-hover-fx">
+        <div class="blog-img"><img src="assets/blog_food.webp" alt="Healthy breakfast foods"></div>
+        <div class="blog-card-body">
+          <span class="blog-tag">Nutrition</span>
+          <h3>Foods that strengthen enamel naturally</h3>
+          <p>Calcium-rich dairy, fibrous vegetables, and crunchy apples all help clean and fortify your teeth as you eat.</p>
+          <a href="404.html" class="blog-read">Read more &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card card-hover-fx">
+        <div class="blog-img"><img src="assets/blog_brush.webp" alt="Electric toothbrush"></div>
+        <div class="blog-card-body">
+          <span class="blog-tag">Habits</span>
+          <h3>Brushing mistakes you might be making</h3>
+          <p>Hard bristles, aggressive scrubbing, and skipping the tongue can all reverse the benefits of your daily brushing routine.</p>
+          <a href="404.html" class="blog-read">Read more &rarr;</a>
+        </div>
+      </div>
+
+      <div class="blog-card card-hover-fx">
+        <div class="blog-img"><img src="assets/blog_checkup.webp" alt="Dental checkup"></div>
+        <div class="blog-card-body">
+          <span class="blog-tag">Prevention</span>
+          <h3>Why six-month visits matter more than you think</h3>
+          <p>Early detection of cavities, gum recession, and even oral cancer signs starts with regular visits &mdash; not waiting for pain.</p>
+          <a href="404.html" class="blog-read">Read more &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="cta-band reveal" style="margin-top:40px; margin-bottom:60px;">
+    <div>
+      <h2>Ready for a better dental experience?</h2>
+      <p>Join thousands of happy patients in Koramangala.</p>
+    </div>
+    <button class="btn btn-primary" onclick="window.location.href='404.html'">Book Appointment</button>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:12px;">
+          <a href="index.html" style="text-decoration:none; display:flex; align-items:center;">
+            <img src="assets/stackly_logo.webp" alt="Stackly Logo">
+          </a>
+        </div>
+        <p style="color:var(--ink-soft);font-size:0.88rem;max-width:32ch;line-height:1.55;">Neighborhood dental care with real-time booking and no waiting-room forms.</p>
+        <div class="social-links" style="display: flex; gap: 16px; margin-top: 24px;">
+          <a href="404.html" aria-label="Facebook" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+          <a href="404.html" aria-label="Instagram" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+          <a href="404.html" aria-label="X" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg></a>
+          <a href="404.html" aria-label="LinkedIn" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+          <a href="404.html" aria-label="YouTube" style="color:var(--ink-soft); transition: color 0.2s;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="404.html">Patient Login</a></li>
+          <li><a href="404.html">Book Appointment</a></li>
+          <li><a href="404.html">Billing &amp; Insurance</a></li>
+          <li><a href="404.html">Emergency Care</a></li>
+          <li><a href="404.html">Telehealth Services</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact &amp; Subscribe</h4>
+        <p style="color:var(--ink-soft); font-size:0.9rem; line-height:1.6; margin-bottom:16px;">hello@stackly.com<br>+91 98765 43210</p>
+        <form style="display:flex; flex-direction:column; gap:10px;" onsubmit="return handleNewsletter(event)">
+          <input type="email" placeholder="Email address" required style="width:100%; height:44px; padding:0 14px; border-radius:8px; border:1px solid var(--line); font-family:inherit; font-size:0.9rem; background:var(--porcelain-dim); color:var(--ink); outline:none; box-sizing:border-box;">
+          <button type="submit" style="width:100%; height:44px; padding:0 18px; border-radius:8px; background:var(--coral); color:#fff; border:none; font-weight:700; cursor:pointer; box-sizing:border-box; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span style="color:var(--ink-soft);">© 2026 Stackly Dental</span>
+      <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        <a href="404.html" style="color:var(--ink-soft); text-decoration:none; transition:color 0.2s ease;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'">Privacy Policy</a>
+        <a href="404.html" style="color:var(--ink-soft); text-decoration:none; transition:color 0.2s ease;" onmouseover="this.style.color='var(--coral)'" onmouseout="this.style.color='var(--ink-soft)'">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
